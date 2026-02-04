@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "domain": "STORY",
+  "sessionDefault": "sess_01",
+  "commands": {
+    "STORY_CHOOSE": { "handler": "story_choose" },
+    "STORY_PAY_CONFIRM": { "handler": "story_pay_confirm" },
+    "STORY_CHAPTER_SELECT": { "handler": "story_chapter_select" },
+    "STORY_NEXT": { "handler": "story_next" }
+  }
+}

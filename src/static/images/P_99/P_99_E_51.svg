@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="success emoji">
+  <defs>
+    <radialGradient id="gFace" cx="30%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#FFF7B8"/>
+      <stop offset="55%" stop-color="#FFD54A"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </radialGradient>
+    <linearGradient id="gStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E29A00"/>
+      <stop offset="100%" stop-color="#C87A00"/>
+    </linearGradient>
+    <linearGradient id="gCheck" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4BE08D"/>
+      <stop offset="100%" stop-color="#1FBF66"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <circle cx="128" cy="128" r="104" fill="url(#gFace)" stroke="url(#gStroke)" stroke-width="8"/>
+  </g>
+
+  <circle cx="88" cy="110" r="12" fill="#3A2A12"/>
+  <circle cx="168" cy="110" r="12" fill="#3A2A12"/>
+
+  <path d="M84 140 C100 172, 156 172, 172 140" fill="none" stroke="#3A2A12" stroke-width="10" stroke-linecap="round"/>
+
+  <path d="M70 78 C80 62, 96 56, 114 60" fill="none" stroke="#3A2A12" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+  <path d="M142 60 C160 56, 176 62, 186 78" fill="none" stroke="#3A2A12" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+
+  <g transform="translate(0,0)">
+    <circle cx="190" cy="178" r="28" fill="#F4FFF9" stroke="#E6F6ED" stroke-width="6"/>
+    <path d="M178 178 L187 187 L205 167" fill="none" stroke="url(#gCheck)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g opacity="0.95">
+    <path d="M56 176 L62 190 L76 196 L62 202 L56 216 L50 202 L36 196 L50 190 Z" fill="#FFF2A8" stroke="#E4B400" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M202 70 L206 80 L216 84 L206 88 L202 98 L198 88 L188 84 L198 80 Z" fill="#FFF2A8" stroke="#E4B400" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,851 @@
+{
+  "TEST_C45_TRIGGER_1": {
+    "optionId": "TEST_C45_TRIGGER_1",
+    "feedbackType": "好感",
+    "feedbackValue": 10,
+    "description": "测试用例1：应该触发分数增加和粉色文本"
+  },
+  "TEST_C45_TRIGGER_2": {
+    "optionId": "TEST_C45_TRIGGER_2",
+    "feedbackType": "紧张度",
+    "feedbackValue": 50,
+    "description": "测试用例2：应该只触发粉色文本，不增加分数"
+  },
+  "A0400000100": {
+    "eventId": "A0400000100",
+    "question": "初次见面，如何打破这尴尬的沉默？",
+    "options": [
+      {
+        "optionId": "1",
+        "text": "礼貌寒暄",
+        "rewardId": "RW-A0400000100-01",
+        "toast": "莉莉丝·标记+1",
+        "rewardType": "标记：尊重候选",
+        "rewardAmount": 1,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      },
+      {
+        "optionId": "2",
+        "text": "递手帕示意",
+        "rewardId": "RW-A0400000100-02",
+        "toast": "莉莉丝·标记+1",
+        "rewardType": "标记：尊重候选",
+        "rewardAmount": 1,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      },
+      {
+        "optionId": "3",
+        "text": "旁观不打扰",
+        "rewardId": "RW-A0400000100-03",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "——",
+        "feedbackValue": 0
+      }
+    ]
+  },
+  "A0400000200": {
+    "eventId": "A0400000200",
+    "question": "察觉到她对马库斯的排斥，要做些什么？",
+    "options": [
+      {
+        "optionId": "1",
+        "text": "转移话题缓冲",
+        "rewardId": "RW-A0400000200-01",
+        "toast": "莉莉丝·碎片+1",
+        "rewardType": "记忆碎片《僵硬笑容》",
+        "rewardAmount": 1,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      },
+      {
+        "optionId": "2",
+        "text": "轻讽马库斯",
+        "rewardId": "RW-A0400000200-02",
+        "toast": "莉莉丝·碎片+1",
+        "rewardType": "记忆碎片《僵硬笑容》",
+        "rewardAmount": 1,
+        "feedbackType": "好感度",
+        "feedbackValue": 2
+      },
+      {
+        "optionId": "02B",
+        "text": "轻讽失败（冷场）",
+        "rewardId": "RW-A0400000200-02B",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "好感度",
+        "feedbackValue": -1
+      },
+      {
+        "optionId": "3",
+        "text": "递水解围",
+        "rewardId": "RW-A0400000200-03",
+        "toast": "莉莉丝·碎片+1",
+        "rewardType": "记忆碎片《僵硬笑容》",
+        "rewardAmount": 1,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      }
+    ]
+  },
+  "A0400000300": {
+    "eventId": "A0400000300",
+    "question": "（内心独白）她华丽外表下在渴望什么？",
+    "options": [],
+    "autoResult": {
+      "optionId": "0",
+      "text": "自动结算",
+      "rewardId": "RW-A0400000300-00",
+      "toast": "莉莉丝·碎片+1",
+      "rewardType": "线索碎片：欲望/权力",
+      "rewardAmount": 1,
+      "feedbackType": "——",
+      "feedbackValue": 0
+    }
+  },
+  "A0400000400": {
+    "eventId": "A0400000400",
+    "question": "视线隔空交汇，该传递怎样的讯号？",
+    "options": [
+      {
+        "optionId": "1",
+        "text": "对视点头",
+        "rewardId": "RW-A0400000400-01",
+        "toast": "莉莉丝·标记+1",
+        "rewardType": "标记：私会邀请可见",
+        "rewardAmount": 1,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      },
+      {
+        "optionId": "2",
+        "text": "暂避视线",
+        "rewardId": "RW-A0400000400-02",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "——",
+        "feedbackValue": 0
+      },
+      {
+        "optionId": "3",
+        "text": "信息牌递送",
+        "rewardId": "RW-A0400000400-03",
+        "toast": "莉莉丝·标记+1",
+        "rewardType": "标记：私会邀请可见",
+        "rewardAmount": 1,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      }
+    ]
+  },
+  "A0400000500": {
+    "eventId": "A0400000500",
+    "question": "（状态检定）彼此间的默契是否已悄然滋生？",
+    "options": [],
+    "autoResult": {
+      "optionId": "0",
+      "text": "自动结算",
+      "rewardId": "RW-A0400000500-00",
+      "toast": "莉莉丝·称号+1",
+      "rewardType": "称号候选：微妙默契",
+      "rewardAmount": 1,
+      "feedbackType": "好感度",
+      "feedbackValue": 1
+    }
+  },
+  "A0400000600": {
+    "eventId": "A0400000600",
+    "question": "（回眸）这次初遇给她留下了什么印象？",
+    "options": [],
+    "autoResult": {
+      "optionId": "0",
+      "text": "自动结算",
+      "rewardId": "RW-A0400000600-00",
+      "toast": "莉莉丝·记忆+1",
+      "rewardType": "记忆册《第二次回望》",
+      "rewardAmount": 1,
+      "feedbackType": "——",
+      "feedbackValue": 0
+    }
+  },
+  "A0500000100": {
+    "eventId": "A0500000100",
+    "question": "她独自站在风口，该如何介入她的私人空间？",
+    "options": [
+      {
+        "optionId": "1",
+        "text": "询问是否需要陪同",
+        "rewardId": "RW-A0500000100-01",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      },
+      {
+        "optionId": "2",
+        "text": "递披肩",
+        "rewardId": "RW-A0500000100-02",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      },
+      {
+        "optionId": "3",
+        "text": "保持距离",
+        "rewardId": "RW-A0500000100-03",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "——",
+        "feedbackValue": 0
+      }
+    ]
+  },
+  "A0500000200": {
+    "eventId": "A0500000200",
+    "question": "此刻，用什么话题最能撕开她的社交伪装？",
+    "options": [
+      {
+        "optionId": "1",
+        "text": "自报来意坦诚",
+        "rewardId": "RW-A0500000200-01",
+        "toast": "莉莉丝·碎片+1",
+        "rewardType": "记忆碎片《惊鸿一瞥》",
+        "rewardAmount": 1,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      },
+      {
+        "optionId": "2",
+        "text": "分享共同厌恶社交",
+        "rewardId": "RW-A0500000200-02",
+        "toast": "莉莉丝·语音+1",
+        "rewardType": "短语音（低频）",
+        "rewardAmount": 1,
+        "feedbackType": "好感度",
+        "feedbackValue": 2
+      },
+      {
+        "optionId": "3",
+        "text": "沉默陪伴",
+        "rewardId": "RW-A0500000200-03",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      }
+    ]
+  },
+  "A0500000300": {
+    "eventId": "A0500000300",
+    "question": "关于“野心”的敏感话题，该推进多深？",
+    "options": [
+      {
+        "optionId": "1",
+        "text": "婉转触及诉求",
+        "rewardId": "RW-A0500000300-01",
+        "toast": "莉莉丝·碎片+1",
+        "rewardType": "线索碎片：野心",
+        "rewardAmount": 1,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      },
+      {
+        "optionId": "2",
+        "text": "直接指出困境",
+        "rewardId": "RW-A0500000300-02",
+        "toast": "莉莉丝·碎片+1",
+        "rewardType": "线索碎片：野心",
+        "rewardAmount": 1,
+        "feedbackType": "好感度",
+        "feedbackValue": 2
+      },
+      {
+        "optionId": "02B",
+        "text": "直言失败（冷场）",
+        "rewardId": "RW-A0500000300-02B",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "好感度",
+        "feedbackValue": -1
+      },
+      {
+        "optionId": "3",
+        "text": "转到职业话题",
+        "rewardId": "RW-A0500000300-03",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "——",
+        "feedbackValue": 0
+      }
+    ]
+  },
+  "A0500000400": {
+    "eventId": "A0500000400",
+    "question": "（情绪捕捉）她的防备是否出现了一瞬松动？",
+    "options": [],
+    "autoResult": {
+      "optionId": "0",
+      "text": "自动（情绪波动）",
+      "rewardId": "RW-A0500000400-00",
+      "toast": "临时加成：SR窗口",
+      "rewardType": "临时加成：SR窗口",
+      "rewardAmount": "60s",
+      "feedbackType": "SR几率",
+      "feedbackValue": 0.02
+    }
+  },
+  "A0500000500": {
+    "eventId": "A0500000500",
+    "question": "想要建立同盟，需要拿出什么具体的诚意？",
+    "options": [
+      {
+        "optionId": "1",
+        "text": "描绘合作后位置",
+        "rewardId": "RW-A0500000500-01",
+        "toast": "莉莉丝·标记+1",
+        "rewardType": "标记：权力倾向",
+        "rewardAmount": 1,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      },
+      {
+        "optionId": "2",
+        "text": "提供可验证小目标",
+        "rewardId": "RW-A0500000500-02",
+        "toast": "莉莉丝·隐藏剧情+1",
+        "rewardType": "任务：验证点",
+        "rewardAmount": 1,
+        "feedbackType": "——",
+        "feedbackValue": 0
+      },
+      {
+        "optionId": "3",
+        "text": "承诺保密通道",
+        "rewardId": "RW-A0500000500-03",
+        "toast": "莉莉丝·标记+1",
+        "rewardType": "标记：保密承诺",
+        "rewardAmount": 1,
+        "feedbackType": "——",
+        "feedbackValue": 0
+      }
+    ]
+  },
+  "A0500000600": {
+    "eventId": "A0500000600",
+    "question": "（状态检定）今夜的交谈是否降低了沟通成本？",
+    "options": [],
+    "autoResult": {
+      "optionId": "0",
+      "text": "自动投入",
+      "rewardId": "RW-A0500000600-00",
+      "toast": "临时加成：SR窗口",
+      "rewardType": "临时加成：SR窗口",
+      "rewardAmount": "60s",
+      "feedbackType": "SR几率",
+      "feedbackValue": 0.02
+    }
+  },
+  "A0600000100": {
+    "eventId": "A0600000100",
+    "question": "她神色慌张地离席了，是否要跟上去？",
+    "options": [
+      {
+        "optionId": "1",
+        "text": "追随安抚",
+        "rewardId": "RW-A0600000100-01",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      },
+      {
+        "optionId": "2",
+        "text": "放置纸巾后离开",
+        "rewardId": "RW-A0600000100-02",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "安全感",
+        "feedbackValue": 1
+      },
+      {
+        "optionId": "3",
+        "text": "联络安全人员",
+        "rewardId": "RW-A0600000100-03",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      }
+    ]
+  },
+  "A0600000200": {
+    "eventId": "A0600000200",
+    "question": "镜中的她脆弱不堪，该如何给予有效支撑？",
+    "options": [
+      {
+        "optionId": "1",
+        "text": "递水与镜前鼓励",
+        "rewardId": "RW-A0600000200-01",
+        "toast": "莉莉丝·碎片+1",
+        "rewardType": "线索碎片：家暴/控制",
+        "rewardAmount": 1,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      },
+      {
+        "optionId": "2",
+        "text": "提出离场方案",
+        "rewardId": "RW-A0600000200-02",
+        "toast": "莉莉丝·碎片+1",
+        "rewardType": "线索碎片：家暴/控制",
+        "rewardAmount": 1,
+        "feedbackType": "好感度",
+        "feedbackValue": 2
+      },
+      {
+        "optionId": "3",
+        "text": "请求讲出诉求",
+        "rewardId": "RW-A0600000200-03",
+        "toast": "莉莉丝·碎片+1",
+        "rewardType": "线索碎片：家暴/控制",
+        "rewardAmount": 1,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      }
+    ]
+  },
+  "A0600000300": {
+    "eventId": "A0600000300",
+    "question": "她的情绪濒临崩溃，此刻该进还是退？",
+    "options": [
+      {
+        "optionId": "1",
+        "text": "后退给空间",
+        "rewardId": "RW-A0600000300-01",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      },
+      {
+        "optionId": "2",
+        "text": "稳定情绪",
+        "rewardId": "RW-A0600000300-02",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      },
+      {
+        "optionId": "3",
+        "text": "强势推进",
+        "rewardId": "RW-A0600000300-03",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "好感度",
+        "feedbackValue": -1
+      }
+    ]
+  },
+  "A0600000400": {
+    "eventId": "A0600000400",
+    "question": "（记忆定格）在这个狼狈时刻，我是谁？",
+    "options": [],
+    "autoResult": {
+      "optionId": "0",
+      "text": "自动结算",
+      "rewardId": "RW-A0600000400-00",
+      "toast": "莉莉丝·记忆+1",
+      "rewardType": "记忆册《被看见的脆弱》",
+      "rewardAmount": 1,
+      "feedbackType": "好感度",
+      "feedbackValue": 1
+    }
+  },
+  "A0600000500": {
+    "eventId": "A0600000500",
+    "question": "这里并不安全，该如何处理手中的情报？",
+    "options": [
+      {
+        "optionId": "1",
+        "text": "提出安全转移",
+        "rewardId": "RW-A0600000500-01",
+        "toast": "莉莉丝·碎片+1",
+        "rewardType": "证据碎片：把柄",
+        "rewardAmount": 1,
+        "feedbackType": "——",
+        "feedbackValue": 0
+      },
+      {
+        "optionId": "2",
+        "text": "索要证据验证",
+        "rewardId": "RW-A0600000500-02",
+        "toast": "莉莉丝·碎片+1",
+        "rewardType": "证据碎片：把柄",
+        "rewardAmount": 1,
+        "feedbackType": "——",
+        "feedbackValue": 0
+      },
+      {
+        "optionId": "3",
+        "text": "约定暗号",
+        "rewardId": "RW-A0600000500-03",
+        "toast": "莉莉丝·标记+1",
+        "rewardType": "标记：暗号",
+        "rewardAmount": 1,
+        "feedbackType": "——",
+        "feedbackValue": 0
+      }
+    ]
+  },
+  "A0600000600": {
+    "eventId": "A0600000600",
+    "question": "（状态检定）信任的火花是否已经点燃？",
+    "options": [],
+    "autoResult": {
+      "optionId": "0",
+      "text": "自动投入",
+      "rewardId": "RW-A0600000600-00",
+      "toast": "临时加成：SR窗口",
+      "rewardType": "临时加成：SR窗口",
+      "rewardAmount": "60s",
+      "feedbackType": "SR几率",
+      "feedbackValue": 0.02
+    }
+  },
+  "A0700000100": {
+    "eventId": "A0700000100",
+    "question": "突发遭遇战！首要的生存策略是？",
+    "options": [
+      {
+        "optionId": "1",
+        "text": "指示冲入掩体",
+        "rewardId": "RW-A0700000100-01",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      },
+      {
+        "optionId": "2",
+        "text": "远程拨打引导",
+        "rewardId": "RW-A0700000100-02",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      },
+      {
+        "optionId": "3",
+        "text": "正面威慑（演出）",
+        "rewardId": "RW-A0700000100-03",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "——",
+        "feedbackValue": 0
+      }
+    ]
+  },
+  "A0700000200": {
+    "eventId": "A0700000200",
+    "question": "混战之中，该如何确保她的绝对安全？",
+    "options": [
+      {
+        "optionId": "1",
+        "text": "标记优先目标",
+        "rewardId": "RW-A0700000200-01",
+        "toast": "临时加成：SR窗口",
+        "rewardType": "临时加成：SR窗口",
+        "rewardAmount": "60s",
+        "feedbackType": "SR几率",
+        "feedbackValue": 0.02
+      },
+      {
+        "optionId": "2",
+        "text": "抛投干扰",
+        "rewardId": "RW-A0700000200-02",
+        "toast": "临时加成：SR窗口",
+        "rewardType": "临时加成：SR窗口",
+        "rewardAmount": "60s",
+        "feedbackType": "SR几率",
+        "feedbackValue": 0.02
+      },
+      {
+        "optionId": "3",
+        "text": "规划撤离路线",
+        "rewardId": "RW-A0700000200-03",
+        "toast": "临时加成：SR窗口",
+        "rewardType": "临时加成：SR窗口",
+        "rewardAmount": "60s",
+        "feedbackType": "SR几率",
+        "feedbackValue": 0.02
+      }
+    ]
+  },
+  "A0700000300": {
+    "eventId": "A0700000300",
+    "question": "（慢镜头）危机解除瞬间，她的眼神变化？",
+    "options": [],
+    "autoResult": {
+      "optionId": "0",
+      "text": "胜利自动结算",
+      "rewardId": "RW-A0700000300-00",
+      "toast": "莉莉丝·语音+1",
+      "rewardType": "短语音/短镜头（SR）",
+      "rewardAmount": 1,
+      "feedbackType": "好感度",
+      "feedbackValue": 2
+    }
+  },
+  "A0700000400": {
+    "eventId": "A0700000400",
+    "question": "（状态检定）她在危险中是否学会了依赖我？",
+    "options": [],
+    "autoResult": {
+      "optionId": "0",
+      "text": "投入判定",
+      "rewardId": "RW-A0700000400-00",
+      "toast": "临时加成：SR窗口",
+      "rewardType": "临时加成：SR窗口",
+      "rewardAmount": "60s",
+      "feedbackType": "SR几率",
+      "feedbackValue": 0.02
+    }
+  },
+  "A0700000500": {
+    "eventId": "A0700000500",
+    "question": "危机暂缓，是否趁机索取关键信息？",
+    "options": [
+      {
+        "optionId": "1",
+        "text": "安抚后请求信息",
+        "rewardId": "RW-A0700000500-01",
+        "toast": "莉莉丝·线索+1",
+        "rewardType": "线索：金库坐标/仪式信息",
+        "rewardAmount": 1,
+        "feedbackType": "——",
+        "feedbackValue": 0
+      },
+      {
+        "optionId": "2",
+        "text": "交换承诺",
+        "rewardId": "RW-A0700000500-02",
+        "toast": "莉莉丝·标记+1",
+        "rewardType": "标记：承诺",
+        "rewardAmount": 1,
+        "feedbackType": "——",
+        "feedbackValue": 0
+      },
+      {
+        "optionId": "3",
+        "text": "推迟索取（稳）",
+        "rewardId": "RW-A0700000500-03",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      }
+    ]
+  },
+  "A0700000600": {
+    "eventId": "A0700000600",
+    "question": "（结算）我们是否成为了生死之交？",
+    "options": [],
+    "autoResult": {
+      "optionId": "0",
+      "text": "自动投入",
+      "rewardId": "RW-A0700000600-00",
+      "toast": "临时加成：SR窗口",
+      "rewardType": "临时加成：SR窗口",
+      "rewardAmount": "60s",
+      "feedbackType": "SR几率",
+      "feedbackValue": 0.02
+    }
+  },
+  "A0800000100": {
+    "eventId": "A0800000100",
+    "question": "步入危险仪式前，需要做哪些最后部署？",
+    "options": [
+      {
+        "optionId": "1",
+        "text": "安排观察点",
+        "rewardId": "RW-A0800000100-01",
+        "toast": "临时加成：SR窗口",
+        "rewardType": "临时加成：SR窗口",
+        "rewardAmount": "60s",
+        "feedbackType": "SR几率",
+        "feedbackValue": 0.02
+      },
+      {
+        "optionId": "2",
+        "text": "确认撤离路径",
+        "rewardId": "RW-A0800000100-02",
+        "toast": "临时加成：SR窗口",
+        "rewardType": "临时加成：SR窗口",
+        "rewardAmount": "60s",
+        "feedbackType": "SR几率",
+        "feedbackValue": 0.02
+      },
+      {
+        "optionId": "3",
+        "text": "精神稳定",
+        "rewardId": "RW-A0800000100-03",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "好感度",
+        "feedbackValue": -1
+      }
+    ]
+  },
+  "A0800000200": {
+    "eventId": "A0800000200",
+    "question": "在这光怪陆离的仪式中，重点关注什么？",
+    "options": [
+      {
+        "optionId": "1",
+        "text": "记录关键面孔",
+        "rewardId": "RW-A0800000200-01",
+        "toast": "莉莉丝·碎片+1",
+        "rewardType": "证据碎片：仪式名单",
+        "rewardAmount": 1,
+        "feedbackType": "——",
+        "feedbackValue": 0
+      },
+      {
+        "optionId": "2",
+        "text": "标注出口",
+        "rewardId": "RW-A0800000200-02",
+        "toast": "莉莉丝·碎片+1",
+        "rewardType": "证据碎片：仪式名单",
+        "rewardAmount": 1,
+        "feedbackType": "——",
+        "feedbackValue": 0
+      },
+      {
+        "optionId": "3",
+        "text": "建立应急暗号",
+        "rewardId": "RW-A0800000200-03",
+        "toast": "莉莉丝·标记+1",
+        "rewardType": "标记：应急暗号",
+        "rewardAmount": 1,
+        "feedbackType": "——",
+        "feedbackValue": 0
+      }
+    ]
+  },
+  "A0800000300": {
+    "eventId": "A0800000300",
+    "question": "面对虚张声势的谎言，要选择立刻揭穿吗？",
+    "options": [
+      {
+        "optionId": "1",
+        "text": "公开点破",
+        "rewardId": "RW-A0800000300-01",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "好感度",
+        "feedbackValue": 1
+      },
+      {
+        "optionId": "01B",
+        "text": "公开点破失败",
+        "rewardId": "RW-A0800000300-01B",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "好感度",
+        "feedbackValue": -1
+      },
+      {
+        "optionId": "2",
+        "text": "旁白传达",
+        "rewardId": "RW-A0800000300-02",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "——",
+        "feedbackValue": 0
+      },
+      {
+        "optionId": "3",
+        "text": "沉默记录",
+        "rewardId": "RW-A0800000300-03",
+        "toast": "无",
+        "rewardType": "无",
+        "rewardAmount": 0,
+        "feedbackType": "——",
+        "feedbackValue": 0
+      }
+    ]
+  },
+  "A0800000400": {
+    "eventId": "A0800000400",
+    "question": "（高光时刻）这场闹剧如何收场才最震撼？",
+    "options": [],
+    "autoResult": {
+      "optionId": "0",
+      "text": "关键点大爽",
+      "rewardId": "RW-A0800000400-00",
+      "toast": "莉莉丝·碎片+1",
+      "rewardType": "CG碎片（稀有）",
+      "rewardAmount": 1,
+      "feedbackType": "好感度",
+      "feedbackValue": 1
+    }
+  },
+  "A0800000500": {
+    "eventId": "A0800000500",
+    "question": "（状态检定）在混乱中，我是否是她的锚点？",
+    "options": [],
+    "autoResult": {
+      "optionId": "0",
+      "text": "投入被动",
+      "rewardId": "RW-A0800000500-00",
+      "toast": "莉莉丝·称号+1",
+      "rewardType": "称号：见证裁决Lv.1",
+      "rewardAmount": 1,
+      "feedbackType": "好感度",
+      "feedbackValue": 1
+    }
+  },
+  "A0800000600": {
+    "eventId": "A0800000600",
+    "question": "（里程碑）这段关系是否迎来了质变？",
+    "options": [],
+    "autoResult": {
+      "optionId": "0",
+      "text": "里程碑开启",
+      "rewardId": "RW-A0800000600-00",
+      "toast": "临时加成：SR窗口",
+      "rewardType": "临时加成：SR窗口",
+      "rewardAmount": "60s",
+      "feedbackType": "SR几率",
+      "feedbackValue": 0.02
+    }
+  }
+}

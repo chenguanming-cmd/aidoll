@@ -1,0 +1,28 @@
+{
+  "corpusId": "User_Chat02",
+  "corpusName": "玩家动作语料库",
+  "gentleActions": [
+    { "index": 1,  "text": "递上一杯威士忌" },
+    { "index": 2,  "text": "轻触她的手腕" },
+    { "index": 3,  "text": "为她拉出椅子" },
+    { "index": 4,  "text": "递上雪茄" },
+    { "index": 5,  "text": "轻拍她的肩膀" },
+    { "index": 6,  "text": "递上名片" },
+    { "index": 7,  "text": "为她点燃香烟" },
+    { "index": 8,  "text": "轻扶她的手臂" },
+    { "index": 9,  "text": "递上合同文件" },
+    { "index": 10, "text": "轻触她的戒指" }
+  ],
+  "intimateActions": [
+    { "index": 1,  "text": "轻抚她的脸颊" },
+    { "index": 2,  "text": "亲吻她的手背" },
+    { "index": 3,  "text": "轻搂她的腰" },
+    { "index": 4,  "text": "亲吻她的额头" },
+    { "index": 5,  "text": "轻抚她的头发" },
+    { "index": 6,  "text": "轻吻她的耳垂" },
+    { "index": 7,  "text": "轻抚她的背部" },
+    { "index": 8,  "text": "亲吻她的脖子" },
+    { "index": 9,  "text": "轻搂她的肩膀" },
+    { "index": 10, "text": "轻吻她的脸颊" }
+  ]
+}

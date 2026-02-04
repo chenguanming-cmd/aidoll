@@ -1,0 +1,1 @@
+<template>  <component :is="tag" :style="textStyle" :class="textClasses">    {{ props.amount }}  </component></template><script lang="ts" setup>import { IProps } from './P_16_C_6_inside_Obj';import { useText } from './P_16_C_6_inside_utils';const props = defineProps<IProps>();const { tag, textStyle, textClasses } = useText(props);</script>

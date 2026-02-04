@@ -1,0 +1,16 @@
+{
+  "corpusId": "R02_Chat05",
+  "corpusName": "角色主动回复语料库",
+  "items": [
+    { "roleId": "R02", "replyIndex": 1,  "text": "（主动）（冷笑）你的问题很有趣，但答案不简单" },
+    { "roleId": "R02", "replyIndex": 2,  "text": "（主动）（轻抚酒杯）有些真相，需要耐心等待" },
+    { "roleId": "R02", "replyIndex": 3,  "text": "（主动）（微微点头）你的直觉很敏锐，但还不够" },
+    { "roleId": "R02", "replyIndex": 4,  "text": "（主动）（靠近低声说）你比我想象的更有趣" },
+    { "roleId": "R02", "replyIndex": 5,  "text": "（主动）（轻敲桌面）有些秘密，需要付出代价" },
+    { "roleId": "R02", "replyIndex": 6,  "text": "（主动）（露出神秘微笑）你的勇气值得赞赏" },
+    { "roleId": "R02", "replyIndex": 7,  "text": "（主动）（轻抚项链）有些东西，比表面更有价值" },
+    { "roleId": "R02", "replyIndex": 8,  "text": "（主动）（眼神锐利）你的问题，让我重新审视你" },
+    { "roleId": "R02", "replyIndex": 9,  "text": "（主动）（靠近低声耳语）你愿意为真相付出多少" },
+    { "roleId": "R02", "replyIndex": 10, "text": "（主动）（微微侧头）你的过去，是否也藏着秘密" }
+  ]
+}

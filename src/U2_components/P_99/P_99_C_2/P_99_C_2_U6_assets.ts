@@ -1,0 +1,1 @@
+export const backgroundImage = '/static/images/P_99/P_99_E_6.png';

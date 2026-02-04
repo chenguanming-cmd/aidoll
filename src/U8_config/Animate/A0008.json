@@ -1,0 +1,17 @@
+{
+  "animationId": "A0008",
+  "animationName": "震动特效",
+  "description": "组件抖动",
+  "keyframes": [
+    { "transform": "translateX(0)" },
+    { "transform": "translateX(-5px)" },
+    { "transform": "translateX(5px)" },
+    { "transform": "translateX(-3px)" },
+    { "transform": "translateX(0)" }
+  ],
+  "options": {
+    "duration": 300,
+    "easing": "linear",
+    "iterations": 1
+  }
+}

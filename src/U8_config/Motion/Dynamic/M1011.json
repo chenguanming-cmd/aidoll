@@ -1,0 +1,4 @@
+{
+  "id": "M1011",
+  "equation": "pow(sin(t*PI),12)"
+}

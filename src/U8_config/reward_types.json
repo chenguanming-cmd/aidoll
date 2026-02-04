@@ -1,0 +1,62 @@
+{
+  "Award_01": {
+    "type": "标记",
+    "level": 1,
+    "value": 5,
+    "material": "角色相关图片"
+  },
+  "Award_02": {
+    "type": "碎片",
+    "level": 2,
+    "value": 8,
+    "material": "角色相关图片"
+  },
+  "Award_03": {
+    "type": "称号",
+    "level": 3,
+    "value": 2,
+    "material": "角色相关图片"
+  },
+  "Award_04": {
+    "type": "记忆册",
+    "level": 4,
+    "value": 2,
+    "material": "角色相关图片"
+  },
+  "Award_05": {
+    "type": "短视频",
+    "level": 5,
+    "value": 1,
+    "material": "角色视频"
+  },
+  "Award_06": {
+    "type": "短语音",
+    "level": 6,
+    "value": 1,
+    "material": "角色音频"
+  },
+  "Award_07": {
+    "type": "SSR加成",
+    "level": 7,
+    "value": 1,
+    "material": "角色相关图片"
+  },
+  "Award_08": {
+    "type": "任务（隐藏剧情）",
+    "level": 8,
+    "value": 1,
+    "material": "隐藏剧情"
+  },
+  "Award_09": {
+    "type": "线索",
+    "level": 9,
+    "value": 1,
+    "material": "聊天室语料库"
+  },
+  "Award_10": {
+    "type": "完整通关",
+    "level": 11,
+    "value": 1,
+    "material": "音乐"
+  }
+}

@@ -1,0 +1,1 @@
+export const P_11_C_12_U9_domain = {};

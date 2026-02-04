@@ -1,0 +1,16 @@
+{
+  "corpusId": "R02_Chat03",
+  "corpusName": "角色废话语料库",
+  "items": [
+    { "roleId": "R02", "replyIndex": 1, "text": "（废话）（撩头发）今晚有空吗（想探虚实）" },
+    { "roleId": "R02", "replyIndex": 2, "text": "（废话）（轻抿酒）随便聊聊吧（心不在焉）" },
+    { "roleId": "R02", "replyIndex": 3, "text": "（废话）（转戒指）还行吧（暗中观察）" },
+    { "roleId": "R02", "replyIndex": 4, "text": "（废话）（整理裙摆）你看着办（懒得搭理）" },
+    { "roleId": "R02", "replyIndex": 5, "text": "（废话）（挑眉）再说吧（心生戒备）" },
+    { "roleId": "R02", "replyIndex": 6, "text": "（废话）（轻晃酒杯）嗯哼（漫不经心）" },
+    { "roleId": "R02", "replyIndex": 7, "text": "（废话）（补口红）无所谓（想结束对话）" },
+    { "roleId": "R02", "replyIndex": 8, "text": "（废话）（低头看表）时间不早了（想离开）" },
+    { "roleId": "R02", "replyIndex": 9, "text": "（废话）（轻敲桌面）随你（不耐烦）" },
+    { "roleId": "R02", "replyIndex": 10, "text": "（废话）（交叉双臂）随便（懒得应付）" }
+  ]
+}

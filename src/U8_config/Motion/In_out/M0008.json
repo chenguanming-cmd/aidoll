@@ -1,0 +1,42 @@
+{
+  "name": "Masking",
+  "id": "masking",
+  "containerStyle": {
+    "width": "150px",
+    "height": "60px",
+    "background": "#EAEAEA",
+    "display": "flex",
+    "justifyContent": "center",
+    "alignItems": "center",
+    "borderRadius": "4px",
+    "overflow": "hidden"
+  },
+  "elements": [
+    {
+      "selector": "mask",
+      "style": {
+        "width": "30px",
+        "height": "30px",
+        "background": "#fff",
+        "borderRadius": "50%"
+      },
+      "animation": {
+        "name": "fill",
+        "duration": "1s",
+        "timingFunction": "ease-in-out",
+        "iterationCount": "infinite",
+        "direction": "alternate"
+      },
+      "keyframes": {
+        "0%": {
+            "width": "30px",
+            "height": "30px"
+        },
+        "100%": {
+          "width": "250px",
+          "height": "250px"
+        }
+      }
+    }
+  ]
+}

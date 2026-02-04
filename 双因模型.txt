@@ -1,0 +1,666 @@
+你这个“双因模型”（触发因 + 观测因 ⇒ 事实果）我认为可以直接落到 W_raw1 / W_raw2 的固定模板里，让乾卦一开始就把“产品/流程”的因果坐标系说清楚——后面兑→离→震→巽→…就能按图施工。
+ 你现有规范里，乾卦明确是把自然语言意图与提示词整理成 W_raw1/W_raw2，再推导出 W_list / W_static_plus / WL_aim_plus 的那一步。
+00.W正交表单yaml合集
+ 同时也定义了 W_raw1 是“自然语言意图”、W_raw2 是“提示词与扫库关键词字典”。
+00.W正交表单yaml合集
+
+ 现在我们要做的是：把 W_raw1/W_raw2 从“泛自然语言”升级成“可审计的双因契约 + 可执行的扫库工单”。
+  W_raw1 模板（双因契约：先把“要什么果”与“两类因”讲死）
+
+ 目标：在乾卦就把“事实果”的定义写成双因闭合，避免后续兑/离阶段出现“有事件没口径”或“有报表没触发”的断链。
+ 
+ # W_raw1 (DCM·乾) — 双因契约 / 产品意图
+meta:
+  policy_ver: "vYYYYMMDD_xx"
+  domain: "<业务域/项目名>"
+  owner: "<负责人>"
+  scope:
+    planes: ["FE", "DAT", "OPE"]
+    out_of_scope: ["T轴变更", "L轴语义变更"]   # 这里直接宣告“生产线不动”
+
+intent:
+  one_sentence: "<一句话：用户为什么来 + 我们要让他看到/做到什么>"
+  success_definition:
+    - "<成功的可观测标准（必须能落在 OPE 口径上）>"
+  constraints:
+    - "<强约束：合规/性能/成本/延迟/一致性>"
+    - "<静态约束引用：IMX.W_static / WL_aim 的边界（不展开也行，但要声明存在）>"
+
+causal_model:   # 核心：双因模型（你说的“产品设计语言”）
+  description: "事实果 = Trigger因(发生) + Observe因(观测/归因) 在静态约束下的闭合"
+  facts:        # 一条 fact 就是一条“果”的合同
+    - fact_id: "FCT_001_<name>"
+      fact_meaning: "<这条事实果到底是什么（语义唯一）>"
+      trigger_cause:     # 深红：发生因（FE/系统触发）
+        source: "FE"     # 也可以是 BE/OPE trigger，但要显式写
+        trigger_events:
+          - "<UI动作/接口动作/状态跃迁>"
+        required_fields:
+          - "<触发时必须携带的字段（语义字段，不必写物理字段名）>"
+      observe_cause:     # 深红：观测因（OPE/Responder 归因镜头）
+        source: "OPE"
+        metrics_or_views:
+          - "<要看的指标/报表口径/归因维度>"
+        required_dimensions:
+          - "<必须能分组/过滤的维度（例如 sku / 仓库 / 渠道 / 币种）>"
+      fruit:             # 深蓝：事实果（落地对象）
+        sinks:
+          - "SAGADAT事实落地(若有)"
+          - "DEPDAT凭证落地(若有)"
+          - "OPEDAT报表结果(必有，至少一个)"
+        invariants:
+          - "<这条果的会计/业务不变量（防覆盖/防串账）>"
+
+change_level:  # 你提到的“收费/变更等级”也可从这里标准化
+  fe_change:
+    non_field_change: ["文案/布局/阈值/排序/策略参数"]
+    field_change: ["新增/改名/改语义字段 -> 必须走周天 + 必须扫库确认 OPE 闭合"]
+  ope_change:
+    - "新增指标/改口径/改维度 -> 视为 Observe因变更"
+  acceptance_gates:
+    - "每条 fact 必须同时拥有 trigger_cause 与 observe_cause"
+    - "不存在野字段/野事件越界（兑卦会再查一遍，但乾卦先承诺）"
+
+ 直觉因果 vs 双因模型的区别：直觉是“有因必有果”（一个因推动一个果）；你这里是“必须同时声明发生因与观测因，果才被系统承认为事实”，否则就是“发生了但不可归因/不可审计”或“能看报表但无触发来源”。这也正好对应你在乾卦里说的“要被怎样验证”的因果坐标系——验证本质上就是 Observe 因的合同化。
+00.W正交表单yaml合集
+
+  W_raw2 模板（扫库工单：把“双因契约”变成可执行的检索/SQL/映射）
+
+ 目标：W_raw2 不再只是关键词列表（旧定义），而是“为了让 W_list 可生成”的结构化工单：扫什么库、找什么类、缺什么字段、OPE 怎么闭合。你原来定义它服务于“扫库与检索候选对象”。
+00.W正交表单yaml合集
+ 我们把它升级成可落地的执行清单。
+ 
+ # W_raw2 (DCM·乾) — 扫库/检索/映射工单（为 W_list 服务）
+meta:
+  policy_ver: "vYYYYMMDD_xx"
+  derived_from: "W_raw1.policy_ver"
+  scan_owner: "<执行人>"
+  environments: ["dev", "staging", "prod_readonly"]
+
+search_dictionary:   # 仍保留关键词字典，但按平面/对象族分组
+  FE:
+    - "<页面/组件/交互关键词>"
+    - "<埋点/事件名关键词>"
+  DAT:
+    - "<SAGADAT/DEPDAT/OPEDAT 相关表名/字段名关键词>"
+  OPE:
+    - "<指标名/报表名/维度名关键词>"
+  cross_cutting:
+    - "<sku/warehouse/currency/order_id/txn_id 等主键线索>"
+
+scan_plan:           # 真正关键：每条 fact 的闭环扫描
+  - fact_id: "FCT_001_<name>"
+    trigger_scan:     # 深红：验证“发生因”能落地
+      where_to_find:
+        - "FE埋点/事件发送代码位置"
+        - "SAGA/HTTPSEVENT 接口入参"
+      checks:
+        - "事件是否已存在？命名是否合规？"
+        - "required_fields 是否齐全？是否有歧义字段？"
+    observe_scan:     # 深红：验证“观测因”可计算
+      where_to_find:
+        - "现有 OPE 指标/SQL/视图"
+        - "现有维度表/枚举来源"
+      checks:
+        - "指标口径是否能由现有事实推导？缺哪些维度？"
+        - "是否需要新增维表映射？"
+    fruit_scan:       # 深蓝：验证“果”落点存在或可增量
+      sinks_expected:
+        - "SAGADAT: <表/视图名或候选>"
+        - "DEPDAT: <凭证/分录落点或候选>"
+        - "OPEDAT: <报表落点或候选>"
+      db_queries:
+        - name: "presence_check"
+          sql: "SELECT ... FROM information_schema ...;"
+        - name: "cardinality_check"
+          sql: "SELECT ... GROUP BY ...;"
+        - name: "ope_recompute_probe"
+          sql: "SELECT ... (按口径重算) ...;"
+      outputs:
+        missing_fields:
+          - "<缺字段1>"
+        missing_tables:
+          - "<缺表/缺视图1>"
+        decision:
+          status: "PASS | NEED_CHANGE | BLOCKED"
+          notes: "<为什么>"
+
+change_manifest:     # 你说的“字段级必须走周天+扫库确定 OPE”在这里落地
+  fe_field_changes:
+    - field: "<语义字段名>"
+      reason: "<为了哪条fact的trigger/observe>"
+      requires_zhou_tian: true
+  ope_changes:
+    - metric: "<指标/维度>"
+      reason: "<对应哪条fact的observe>"
+  dc_needed:          # 绿色：需要的 DC（校验/聚合/对账/归因）
+    - dc_name: "DC_<xxx>"
+      purpose: "<把 trigger+fruit 映射成可观测口径，或做一致性校验>"
+      inputs: ["<哪些表/事件>"]
+      outputs: ["<哪些视图/报表>"]
+
+definition_of_done:
+  - "scan_plan 中所有 fact_id 均得到 decision=PASS 或明确 BLOCKED 原因"
+  - "change_manifest 生成后，可直接喂给 兑/离/震 的编排与产物生成"
+
+  小结：你要的“乾思路完成态”是什么
+
+ W_raw1：把每条“事实果”写成双因闭合合同（Trigger 因 + Observe 因 + 落点果）。
+
+
+ W_raw2：把合同变成可执行的扫库/SQL/映射工单，产出缺口与变更清单，为 W_list / W_static_plus / WL_aim_plus 的推导提供硬证据。
+00.W正交表单yaml合集
+
+
+
+ 如果你愿意，我也可以按你跨境电商那 5 个目标（资金占用预算、尾程效率、SKU指数ROI、财物指数挂单SKU、三个月模拟预测）示范写一版 W_raw1/W_raw2 的“首单”样例，让它直接变成你们的工厂模板。
+
+来源
+你说：
+可以5 个目标（资金占用预算、尾程效率、SKU指数ROI、财物指数挂单SKU、三个月模拟预测）
+ChatGPT 说：
+已思考 20s
+下面给你一套**“跨境电商（只做美国）管理会计”**的 W_raw1 / W_raw2 首单样例，严格按你说的“双因模型：Trigger因 + Observe因 ⇒ 事实果”，并把 5 个目标各自落成 5 条 fact 合同。
+  # W_raw1 (DCM·乾) — 跨境电商管理会计 · 双因契约 / 产品意图
+meta:
+  policy_ver: "v20251211_cbEC_us_v0"
+  domain: "cross_border_ecommerce_us"
+  owner: "you"
+  scope:
+    planes: ["FE", "DAT", "OPE"]
+    market: ["US"]
+    out_of_scope:
+      - "T轴规则变更（会计规律/记账宇宙不动）"
+      - "L轴语义规则变更（生产线/视图规则不动）"
+      - "只允许AX7/AX8级的增量（表/字段层变更必须走周天+扫库闭环）"
+
+intent:
+  one_sentence: "把跨境电商的‘钱/货/单/运/费’收敛为可审计、可归因、可预测的SKU级经营会计系统。"
+  success_definition:
+    - "任何一个SKU，在任意日期，都能回答：占用多少资金？尾程效率如何？ROI指数多少？资产/负债/费用如何挂单？未来3个月现金与库存风险是什么？"
+    - "所有关键报表能追溯到对应的触发事件与凭证/事实落点（双因闭合）。"
+  constraints:
+    - "以SKU为最小经营单元；币种以USD为主，其他币种必须有FX换算口径与时间戳。"
+    - "归因必须可回放：每个指标能追到来源事件与凭证分录。"
+    - "运行侧只增量，不破坏历史口径（新增字段/视图允许，改语义必须迁移）。"
+
+causal_model:
+  description: "事实果 = Trigger因(发生/触发) + Observe因(观测/归因镜头) 在静态约束下闭合；缺任一因则不承认为‘事实’。"
+
+  facts:
+    - fact_id: "FCT_001_working_capital_budget"
+      fact_meaning: "资金占用预算：SKU级别的资金占用、释放、预算与偏差解释。"
+      trigger_cause:
+        source: "FE"
+        trigger_events:
+          - "PO_CREATED/PO_CONFIRMED（采购承诺）"
+          - "INBOUND_RECEIVED（入库上架）"
+          - "VENDOR_PAYMENT_POSTED（对供应商付款）"
+          - "ORDER_PAID/ORDER_REFUNDED（订单收款/退款）"
+        required_fields:
+          - "sku"
+          - "warehouse_id"
+          - "qty"
+          - "unit_cost"
+          - "currency"
+          - "fx_rate(optional, if not USD)"
+          - "event_time"
+          - "order_id(optional)"
+          - "po_id(optional)"
+      observe_cause:
+        source: "OPE"
+        metrics_or_views:
+          - "SKU资金占用 = 库存成本占用 + 在途占用 + 应收占用 - 应付占用（按口径展开）"
+          - "资金占用预算 vs 实际偏差（按原因拆解：采购价/销量/周转/物流/退款）"
+          - "现金转换周期（SKU维度）"
+        required_dimensions:
+          - "sku"
+          - "warehouse_id"
+          - "渠道/店铺"
+          - "币种(原币与USD折算)"
+          - "时间（日/周/月）"
+      fruit:
+        sinks:
+          - "SAGADAT：库存流转/在途/订单生命周期事实"
+          - "DEPDAT：应付/库存资产/应收/退款等凭证分录"
+          - "OPEDAT：资金占用预算报表与偏差归因表"
+        invariants:
+          - "资金占用必须可由凭证分录与库存事实回放重算"
+          - "币种折算必须绑定fx_rate与fx_time，不允许事后无痕改口径"
+
+    - fact_id: "FCT_002_last_mile_efficiency"
+      fact_meaning: "仓库订单SKU尾程物流效率追踪：时效/成本/异常的SKU归因。"
+      trigger_cause:
+        source: "FE"
+        trigger_events:
+          - "ORDER_FULFILLED（出库/打单）"
+          - "CARRIER_PICKED_UP（揽收）"
+          - "CARRIER_SCAN_UPDATE（轨迹扫描）"
+          - "DELIVERED/DELIVERY_FAILED/RETURNED（妥投/失败/退回）"
+        required_fields:
+          - "order_id"
+          - "sku"
+          - "qty"
+          - "warehouse_id"
+          - "carrier"
+          - "service_level"
+          - "tracking_no"
+          - "scan_status"
+          - "event_time"
+      observe_cause:
+        source: "OPE"
+        metrics_or_views:
+          - "尾程时效：拣货->揽收->妥投全链路时长分布"
+          - "尾程成本：包裹成本/每单运费/每件运费（含燃油/附加费）"
+          - "异常率：丢件/延误/失败/退回率（按原因码）"
+          - "仓库&承运商对比：效率矩阵（SKU/仓库/承运商）"
+        required_dimensions:
+          - "sku"
+          - "warehouse_id"
+          - "carrier"
+          - "service_level"
+          - "zone/邮编段"
+          - "时间"
+      fruit:
+        sinks:
+          - "SAGADAT：物流轨迹与履约事件事实"
+          - "DEPDAT：物流费用凭证（运费/赔付/退货处理费）"
+          - "OPEDAT：尾程效率看板与异常归因表"
+        invariants:
+          - "每个tracking_no的关键节点必须可回放"
+          - "成本口径必须能追溯到运费账单/凭证"
+
+    - fact_id: "FCT_003_sku_roi_index"
+      fact_meaning: "SKU指数化ROI：把ROI做成可比较的指数体系（可拆解、可归因）。"
+      trigger_cause:
+        source: "FE"
+        trigger_events:
+          - "ORDER_PAID（收入触发）"
+          - "AD_SPEND_RECORDED（投放费用触发）"
+          - "RETURN_REFUND_OCCURRED（退货退款触发）"
+          - "INVENTORY_WRITE_OFF（损耗触发）"
+        required_fields:
+          - "sku"
+          - "order_id(optional)"
+          - "channel"
+          - "revenue_amount"
+          - "ad_cost_amount"
+          - "cogs_amount"
+          - "fulfillment_cost_amount"
+          - "refund_amount(optional)"
+          - "event_time"
+      observe_cause:
+        source: "OPE"
+        metrics_or_views:
+          - "ROI_index（建议口径）：(贡献毛利 / 资金占用) 的指数化 + 同类SKU分位数"
+          - "ROI拆解：收入指数/成本指数/周转指数/退款指数"
+          - "策略阈值：上新/补货/降价/停投触发线"
+        required_dimensions:
+          - "sku"
+          - "channel"
+          - "campaign(optional)"
+          - "时间（日/周/月）"
+      fruit:
+        sinks:
+          - "SAGADAT：订单/投放/退款/库存损耗事实"
+          - "DEPDAT：收入/费用/退款/减值等分录"
+          - "OPEDAT：ROI指数表、拆解表、策略信号表"
+        invariants:
+          - "指数必须能重算：同一时间窗同一口径输出一致"
+          - "ROI拆解各项之和/之积必须能解释总指数变化"
+
+    - fact_id: "FCT_004_all_financial_indexes_posted_to_sku"
+      fact_meaning: "所有财物指数挂单SKU：让资产/负债/费用/收入尽量能SKU化归集（不强行扭曲）。"
+      trigger_cause:
+        source: "FE"
+        trigger_events:
+          - "VOUCHER_POSTED（凭证生成/入账触发）"
+          - "ALLOCATION_RULE_APPLIED（分摊规则触发）"
+        required_fields:
+          - "voucher_id"
+          - "gl_account"
+          - "amount"
+          - "currency"
+          - "event_time"
+          - "sku(optional, if directly attributable)"
+          - "allocation_key(optional, if need allocate)"
+          - "warehouse_id(optional)"
+          - "channel(optional)"
+      observe_cause:
+        source: "OPE"
+        metrics_or_views:
+          - "SKU版损益：收入/COGS/履约/投放/退货/仓储/其他"
+          - "SKU版资产负债：库存资产/应收/应付/预付/保证金等"
+          - "不可SKU化科目清单与分摊解释（透明化，而不是硬贴）"
+        required_dimensions:
+          - "sku"
+          - "科目(gl_account)"
+          - "分摊规则版本"
+          - "时间"
+      fruit:
+        sinks:
+          - "DEPDAT：凭证分录（含sku_tag或分摊映射）"
+          - "OPEDAT：SKU损益表、SKU资产负债表、不可归集解释表"
+        invariants:
+          - "每条分摊必须可追溯：原始分录 -> 分摊规则 -> SKU结果"
+          - "分摊不改变总账合计，只改变维度归集"
+
+    - fact_id: "FCT_005_three_month_simulation_forecast"
+      fact_meaning: "三个月数据统计模拟预测：现金/库存/利润/风险的情景预测。"
+      trigger_cause:
+        source: "FE"
+        trigger_events:
+          - "DAILY_SNAPSHOT_CLOSED（日结快照触发）"
+          - "FORECAST_SCENARIO_SUBMITTED（情景参数提交）"
+        required_fields:
+          - "snapshot_date"
+          - "sku"
+          - "on_hand_qty"
+          - "in_transit_qty"
+          - "open_po_qty"
+          - "open_orders_qty"
+          - "recent_sales_velocity"
+          - "lead_time_days"
+          - "unit_cost"
+          - "price"
+          - "fx_rate(optional)"
+      observe_cause:
+        source: "OPE"
+        metrics_or_views:
+          - "3个月现金曲线（基准/乐观/悲观）"
+          - "断货风险与积压风险（SKU维度）"
+          - "补货建议：下单点/安全库存/到货窗口"
+          - "利润与资金占用的联动预测（ROI_index预测版）"
+        required_dimensions:
+          - "sku"
+          - "warehouse_id"
+          - "scenario"
+          - "时间（周粒度）"
+      fruit:
+        sinks:
+          - "SAGADAT：日结快照事实/销量速度事实"
+          - "OPEDAT：预测结果表、风险清单、建议清单"
+        invariants:
+          - "预测必须可复现：同一快照+同一情景参数 -> 同一输出"
+          - "输出必须能回链到输入快照与参数（审计可追溯）"
+
+  # W_raw2 (DCM·乾) — 扫库/检索/映射工单（为 W_list / WL_aim_plus 服务）
+meta:
+  policy_ver: "v20251211_cbEC_us_v0"
+  derived_from: "v20251211_cbEC_us_v0"
+  scan_owner: "you"
+  environments: ["prod_readonly", "staging"]
+ 原则:
+  - "每条fact必须同时扫 Trigger因 与 Observe因 的落点证据"
+  - "字段级变更：必须走周天 + 必须扫库确认 OPE 闭合"
+  - "不动T轴规则；不破坏既有L轴语义；只做AX7/AX8增量"
+
+search_dictionary:
+  FE:
+    - "order_paid order_refund order_fulfilled tracking scan delivered return"
+    - "po_created inbound_received vendor_payment"
+    - "ad_spend campaign cost"
+    - "daily_snapshot scenario forecast"
+  DAT:
+    - "sagadat event_* fact_* snapshot_*"
+    - "inventory on_hand in_transit warehouse"
+    - "shipment tracking carrier service_level"
+  DEP/DEPDAT:
+    - "voucher entry gl_account ap ar inventory cogs freight refund writeoff fx"
+    - "allocation rule allocate sku_tag"
+  OPE:
+    - "working_capital cash_conversion roi_index last_mile on_time delivery_cost"
+    - "sku_pnl sku_bs allocation_explain forecast_curve stockout overstock"
+
+scan_plan:
+  - fact_id: "FCT_001_working_capital_budget"
+    trigger_scan:
+      where_to_find:
+        - "FE事件：采购/入库/付款/收款/退款事件的发送点"
+        - "DAT事实：库存变动、在途、订单状态流"
+        - "DEP凭证：AP/Inventory/AR/Refund相关分录生成逻辑"
+      checks:
+        - "sku/warehouse_id/qty/unit_cost/currency/event_time 是否齐"
+        - "fx_rate/fx_time 是否具备或能由FX表补齐"
+    observe_scan:
+      where_to_find:
+        - "OPE：资金占用与预算相关指标SQL/视图"
+      checks:
+        - "资金占用是否可由凭证+事实回放重算"
+        - "预算字段来源：手工预算表？还是策略参数？"
+    fruit_scan:
+      sinks_expected:
+        - "SAGADAT：inventory_movement / order_lifecycle"
+        - "DEPDAT：voucher_entries(AP/INV/AR/REFUND)"
+        - "OPEDAT：working_capital_budget + variance_explain"
+      db_queries:
+        - name: "schema_presence"
+          sql: "SELECT table_name,column_name FROM information_schema.columns WHERE column_name IN ('sku','warehouse_id','currency','event_time');"
+        - name: "ope_probe_recompute"
+          sql: "/* 用近7天样本重算资金占用并对比OPE结果 */"
+      outputs:
+        missing_fields: []
+        missing_tables: []
+        decision:
+          status: "NEED_CHANGE"
+          notes: "先落一个‘资金占用快照’事实表/视图 + OPE预算输入表；预算来源要固定口径。"
+
+  - fact_id: "FCT_002_last_mile_efficiency"
+    trigger_scan:
+      where_to_find:
+        - "FE/BE：tracking_no、carrier_scan事件采集链路"
+        - "DAT：shipment事实表/轨迹表"
+      checks:
+        - "tracking_no是否唯一？scan_status是否标准化？"
+        - "delivered/failed/returned是否有原因码"
+    observe_scan:
+      where_to_find:
+        - "OPE：时效分布、成本、异常率指标"
+      checks:
+        - "成本是否能落到凭证/账单；异常是否能归因到承运商/仓库/区段"
+    fruit_scan:
+      sinks_expected:
+        - "SAGADAT：shipment_events / carrier_scans"
+        - "DEPDAT：freight_cost / claim / return_handling"
+        - "OPEDAT：last_mile_dashboard + anomaly_attribution"
+      db_queries:
+        - name: "scan_cardinality"
+          sql: "/* tracking_no -> scan节点数分布，检查缺失关键节点 */"
+      outputs:
+        missing_fields: ["zone_or_zip_bucket"]
+        missing_tables: []
+        decision:
+          status: "NEED_CHANGE"
+          notes: "需要补一个zip分段或zone映射维度，用于尾程对比。"
+
+  - fact_id: "FCT_003_sku_roi_index"
+    trigger_scan:
+      where_to_find:
+        - "订单收入/退款、投放费用、履约成本、COGS入口"
+      checks:
+        - "成本是否能SKU化；无法SKU化的是否有分摊键"
+    observe_scan:
+      where_to_find:
+        - "OPE：ROI指数口径与拆解口径"
+      checks:
+        - "ROI拆解是否可加总/可解释"
+        - "同类SKU对标口径：类目/价格带/生命周期"
+    fruit_scan:
+      sinks_expected:
+        - "SAGADAT：order_facts / ad_spend_facts / refund_facts"
+        - "DEPDAT：revenue/cogs/fulfillment/ad/refund entries"
+        - "OPEDAT：roi_index + roi_decompose + signals"
+      outputs:
+        missing_fields: ["sku_grouping_key"]
+        missing_tables: []
+        decision:
+          status: "NEED_CHANGE"
+          notes: "需要SKU分组键（类目/生命周期/价格带）支持分位数与指数化基准。"
+
+  - fact_id: "FCT_004_all_financial_indexes_posted_to_sku"
+    trigger_scan:
+      where_to_find:
+        - "DEP：凭证生成、分摊规则执行、sku_tag写入"
+      checks:
+        - "哪些科目天然可SKU化？哪些必须分摊？哪些应标记为不可归集？"
+    observe_scan:
+      where_to_find:
+        - "OPE：SKU版P&L/BS与分摊解释表"
+      checks:
+        - "分摊可追溯：原始分录->规则->SKU结果"
+    fruit_scan:
+      sinks_expected:
+        - "DEPDAT：voucher_entries + allocation_map"
+        - "OPEDAT：sku_pnl/sku_bs/unattributable_explain"
+      outputs:
+        missing_fields: ["allocation_rule_ver", "allocation_basis_value"]
+        missing_tables: ["allocation_explain_view"]
+        decision:
+          status: "NEED_CHANGE"
+          notes: "必须先把分摊解释做成一等公民（否则审计与客户信任会崩）。"
+
+  - fact_id: "FCT_005_three_month_simulation_forecast"
+    trigger_scan:
+      where_to_find:
+        - "DAT：日结快照、销量速度、在途与PO开放量"
+        - "FE/OPE：情景参数录入入口"
+      checks:
+        - "快照粒度（日）与预测粒度（周）如何对齐"
+    observe_scan:
+      where_to_find:
+        - "OPE：预测曲线、风险清单、建议清单"
+      checks:
+        - "预测可复现：输入快照+参数可追溯"
+    fruit_scan:
+      sinks_expected:
+        - "SAGADAT：daily_snapshot_facts"
+        - "OPEDAT：forecast_results + risk_list + replenishment_suggest"
+      outputs:
+        missing_fields: ["lead_time_days", "service_level_target"]
+        missing_tables: ["forecast_scenario_table"]
+        decision:
+          status: "NEED_CHANGE"
+          notes: "先补齐lead_time与服务水平目标，再谈补货建议与现金预测。"
+
+change_manifest:
+  fe_field_changes:
+    - field: "zone_or_zip_bucket"
+      reason: "FCT_002尾程效率按区段归因"
+      requires_zhou_tian: true
+    - field: "sku_grouping_key"
+      reason: "FCT_003 ROI指数分位基准"
+      requires_zhou_tian: true
+    - field: "allocation_rule_ver"
+      reason: "FCT_004 分摊审计追溯"
+      requires_zhou_tian: true
+
+  ope_changes:
+    - metric: "working_capital_budget + variance_explain"
+      reason: "FCT_001 资金占用预算闭合"
+    - metric: "last_mile_dashboard + anomaly_attribution"
+      reason: "FCT_002 尾程效率闭合"
+    - metric: "roi_index + roi_decompose + signals"
+      reason: "FCT_003 ROI指数闭合"
+    - metric: "sku_pnl + sku_bs + unattributable_explain"
+      reason: "FCT_004 财物指数挂单SKU闭合"
+    - metric: "forecast_curve + risk_list + replenishment_suggest"
+      reason: "FCT_005 三个月预测闭合"
+
+  dc_needed:
+    - dc_name: "DC_fx_normalize"
+      purpose: "把多币种事件/凭证规范化到USD口径（带fx_time）"
+      inputs: ["SAGADAT事件", "DEPDAT分录", "FX表"]
+      outputs: ["统一口径视图/中间表"]
+    - dc_name: "DC_allocation_explain"
+      purpose: "输出分摊解释链路（原始分录->规则->SKU结果）"
+      inputs: ["DEPDAT分录", "allocation规则表"]
+      outputs: ["allocation_explain_view"]
+    - dc_name: "DC_roi_index_builder"
+      purpose: "构建ROI指数与拆解项、分位基准"
+      inputs: ["收入/成本/资金占用/销量速度"]
+      outputs: ["roi_index表", "roi_decompose表", "signals表"]
+    - dc_name: "DC_forecast_engine_v0"
+      purpose: "基于快照+情景参数生成3个月预测与风险"
+      inputs: ["daily_snapshot", "scenario_params"]
+      outputs: ["forecast_results", "risk_list", "suggestions"]
+
+definition_of_done:
+  - "5条fact全部双因闭合：Trigger证据 + Observe证据 + Fruit落点"
+  - "change_manifest可直接生成W_list（依赖/字段/类清单）并驱动后续兑/离/震产物"
+  - "任何新增字段都有：来源->用途->OPE落点->审计链路"
+
+  如果你下一步想把它直接“工厂化”，我建议你就拿这两份作为 W_raw1 / W_raw2 的标准样板，然后我们可以继续做两件事（你不需要再解释业务，我按模板推）：
+
+ 把每个 fact 的 “required_fields” 进一步拆成你们的 AX8 字段集合（并标 ROLE/GROUP）。
+
+
+ 把每个 fact 的 OPE 指标 进一步拆成 口径SQL骨架 + 归因维度表（对应你说的 Observe 因）。
+
+
+ 你说“先立系统再分权责”，这套模板就是把“系统（因果契约）”先立死，然后权责（谁维护触发、谁维护口径、谁维护分摊/FX/预测）会自然长出来。
+
+你说：
+所以事实上乾步骤就是描述双因和果的步骤，也是观测这个因果链的评价体系
+ChatGPT 说：
+对，你这句话基本把乾的“工程含义”说准了。
+ 在你们的周天里，乾不是“提出一个目标”，而是：
+
+ 把一个产品/经营问题，写成可审计的因果合同
+
+
+ 这个合同必须同时写清楚三件事：
+
+ 触发因（Trigger cause）：什么行为/事件会把系统推入“要记事实”的状态（FE/入口）
+
+
+ 观测因（Observe cause）：用什么口径与维度去“看见并归因”这件事（OPE/观测镜头）
+
+
+ 事实果（Fruit）：最终落在什么事实/凭证/报表（DAT/DEPDAT/OPEDAT）的哪几张表、哪些字段
+
+
+
+
+ 并且乾还要把“是否成立”的评价体系一起写进合同里（这点非常关键）：
+
+ 可回放：果能否由双因回放重算（同口径输出一致）
+
+
+ 可归因：果的每个指标能否追到触发事件/凭证链路
+
+
+ 可穷举：事件/字段是否都在事件家族与字段集合内（不允许野字段/野事件）
+
+
+ 可对账：凭证与报表是否闭合（Recon/健康度）
+
+
+ 所以乾本质上是：定义“什么叫事实” + 定义“怎样算闭环” + 定义“闭环的验收标准”。
+ 后面的兑-离-震-巽-坎-艮-坤，只是在把这个合同逐步“编译”为可运行的配置、表、DC、门禁、镜像与版本。
+ 直觉上的“有因必有果”通常是单因叙事：发生了就算发生了；
+ 你这里是双因制：
+
+ 只有触发，没有观测口径 ⇒ 只是噪声/日志，不是事实；
+
+
+ 只有观测口径，没有触发证据 ⇒ 只是口径幻想/报表幻觉，也不是事实；
+
+
+ 两个因都齐，才能承认一个果，并且果必须能被评价体系验收。
+
+
+ 如果你认可这个定位，那么你要重写的 W_raw1/W_raw2 里，乾段就应该强制包含一个固定结构：
+
+ Trigger 因合同（事件/字段/入口/幂等/时间戳）
+
+
+ Observe 因合同（指标/维度/口径版本/归因链）
+
+
+ Fruit 落点合同（DAT/DEPDAT/OPEDAT 的表与字段）
+
+
+ 验收合同（回放/归因/对账/穷举/性能阈值）
+
+
+ 你下一步如果愿意，我可以把你那 5 个目标直接按这个“乾合同模板”生成 5 条标准乾条目（每条都是双因+果+验收），再自动导出到你们后续周天的兑/离输入清单。

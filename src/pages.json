@@ -1,0 +1,175 @@
+{
+  "pages": [
+    {
+      "path": "U1_pages/P_0",
+      "style": {
+        "navigationBarTitleText": "登录页",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "U1_pages/P_Observer",
+      "style": {
+        "navigationBarTitleText": "观测平台",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "U1_pages/P_ObserverFlow",
+      "style": {
+        "navigationBarTitleText": "流程查看器",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "U1_pages/P_1",
+      "style": {
+        "navigationBarTitleText": "首页",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "U1_pages/P_2",
+      "style": {
+        "navigationBarTitleText": "剧情加载页",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "U1_pages/P_3",
+      "style": {
+        "navigationBarTitleText": "剧情页",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "U1_pages/P_4",
+      "style": {
+        "navigationBarTitleText": "剧情大幕选项页",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "U1_pages/P_5",
+      "style": {
+        "navigationBarTitleText": "剧情确认页",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "U1_pages/P_6",
+      "style": {
+        "navigationBarTitleText": "聊天室",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "U1_pages/P_7",
+      "style": {
+        "navigationBarTitleText": "剧情目录页",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "U1_pages/P_8",
+      "style": {
+        "navigationBarTitleText": "聊天角色目录页",
+        "navigationStyle": "custom"
+      }
+    },
+	{
+	  "path": "U1_pages/P_9",
+	  "style": {
+	    "navigationBarTitleText": "收藏页",
+	    "navigationStyle": "custom"
+	  }
+	},
+	{
+	  "path": "U1_pages/P_10",
+	  "style": {
+	    "navigationBarTitleText": "收藏角色分类页",
+	    "navigationStyle": "custom"
+	  }
+	},
+	{
+	  "path": "U1_pages/P_11",
+	  "style": {
+	    "navigationBarTitleText": "收藏展示页",
+	    "navigationStyle": "custom"
+	  }
+	},
+	{
+	  "path": "U1_pages/P_12",
+	  "style": {
+	    "navigationBarTitleText": "用户个人信息页",
+	    "navigationStyle": "custom"
+	  }
+	},
+	{
+	  "path": "U1_pages/P_13",
+	  "style": {
+	    "navigationBarTitleText": "消息目录页",
+	    "navigationStyle": "custom"
+	  }
+	},
+	{
+	  "path": "U1_pages/P_14",
+	  "style": {
+	    "navigationBarTitleText": "消息阅读页",
+	    "navigationStyle": "custom"
+	  }
+	},
+	{
+	  "path": "U1_pages/P_15",
+	  "style": {
+	    "navigationBarTitleText": "消费记录页",
+	    "navigationStyle": "custom"
+	  }
+	},
+	{
+      "path": "U1_pages/P_16",
+      "style": {
+        "navigationBarTitleText": "钻石充值页",
+        "navigationStyle": "custom"
+      }
+    },
+	{
+      "path": "U1_pages/P_17",
+      "style": {
+        "navigationBarTitleText": "会员充值页",
+        "navigationStyle": "custom"
+      }
+    },
+	{
+      "path": "U1_pages/P_20",
+      "style": {
+        "navigationBarTitleText": "视频播放页",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "U1_pages/P_21",
+      "style": {
+        "navigationBarTitleText": "音乐游戏",
+        "navigationStyle": "custom"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "uni-app",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "uniIdRouter": {},
+  "condition": {
+    "current": 0,
+    "list": [
+      {
+        "name": "",
+        "path": "",
+        "query": ""
+      }
+    ]
+  }
+}

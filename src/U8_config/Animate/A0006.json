@@ -1,0 +1,19 @@
+{
+"animationName": "抖动动画",
+"keyframes": [
+{"transform": "translateX(0px)", "offset": 0},
+{"transform": "translateX(-5px)", "offset": 0.1},
+{"transform": "translateX(5px)", "offset": 0.2},
+{"transform": "translateX(-5px)", "offset": 0.3},
+{"transform": "translateX(5px)", "offset": 0.4},
+{"transform": "translateX(0px)", "offset": 0.5},
+{"transform": "translateX(5px)", "offset": 0.6},
+{"transform": "translateX(-5px)", "offset": 0.7},
+{"transform": "translateX(5px)", "offset": 0.8},
+{"transform": "translateX(-5px)", "offset": 0.9},
+{"transform": "translateX(0px)", "offset": 1}
+],
+"duration": 1500,
+"easing": "ease-in-out",
+"iterations": 1
+}

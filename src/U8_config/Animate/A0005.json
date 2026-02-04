@@ -1,0 +1,17 @@
+{
+  "animationName": "粒子爆炸特效",
+  "particleCount": 30,
+  "particleSize": 3,
+  "minDistance": 20,
+  "maxDistance": 50,
+  "minDuration": 800,
+  "maxDuration": 1500,
+  "colors": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+  ]
+}

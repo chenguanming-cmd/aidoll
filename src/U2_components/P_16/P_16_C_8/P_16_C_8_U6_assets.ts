@@ -1,0 +1,1 @@
+export const gifPath = '/static/images/P_16/P_16_E_6.gif';

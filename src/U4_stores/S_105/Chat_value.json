@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "sendMessage": {
+    "affinityDelta": 2,
+    "giftDelta": 2,
+    "diamondCost": 0,
+    "energyCost": 2
+  },
+  "gifts": {
+    "Rose": {
+      "affinityDelta": 20,
+      "giftDelta": 20,
+      "diamondCost": 10,
+      "energyCost": 2
+    },
+    "Chocolate": {
+      "affinityDelta": 40,
+      "giftDelta": 40,
+      "diamondCost": 20,
+      "energyCost": 2
+    }
+  },
+  "giftsById": {
+    "g1": {
+      "affinityDelta": 20,
+      "giftDelta": 20,
+      "diamondCost": 10,
+      "energyCost": 2
+    },
+    "g2": {
+      "affinityDelta": 40,
+      "giftDelta": 40,
+      "diamondCost": 20,
+      "energyCost": 2
+    }
+  }
+}

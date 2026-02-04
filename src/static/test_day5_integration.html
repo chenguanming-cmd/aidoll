@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 5 Verification - Full Integration & Acceptance Test</title>
+    <style>
+        body {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #569cd6;
+            border-bottom: 2px solid #569cd6;
+            padding-bottom: 10px;
+        }
+
+        .info-box {
+            background: #2d2d2d;
+            border-left: 4px solid #4ec9b0;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .info-box.warning {
+            border-left-color: #dcdcaa;
+        }
+
+        .info-box.success {
+            border-left-color: #4ec9b0;
+        }
+
+        .form-group {
+            margin: 15px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #4ec9b0;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            background: #2d2d2d;
+            border: 1px solid #569cd6;
+            color: #d4d4d4;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+
+        button {
+            background: #0e639c;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin: 10px 5px;
+        }
+
+        button:hover {
+            background: #1177bb;
+        }
+
+        button.success {
+            background: #4ec9b0;
+        }
+
+        button.success:hover {
+            background: #5edac6;
+        }
+
+        button.danger {
+            background: #c5432f;
+        }
+
+        button.danger:hover {
+            background: #d64435;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .test-panel {
+            background: #2d2d2d;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #569cd6;
+        }
+
+        .test-panel h3 {
+            margin-top: 0;
+            color: #569cd6;
+            border-bottom: 1px solid #569cd6;
+            padding-bottom: 8px;
+        }
+
+        #console-output {
+            background: #000;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            max-height: 500px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin-top: 10px;
+        }
+
+        .metric-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin: 2px;
+        }
+
+        .metric-pass {
+            background: #4ec9b0;
+            color: #1e1e1e;
+        }
+
+        .metric-fail {
+            background: #f48771;
+            color: #1e1e1e;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🧪 Day 5 Verification: Full Integration & Acceptance Test</h1>
+
+        <div class="info-box success">
+            <h2>✅ 验收标准</h2>
+            <ul>
+                <li><span class="metric-badge metric-pass">P1</span> WASM 初始化 &lt; 500ms</li>
+                <li><span class="metric-badge metric-pass">P2</span> 状态流转必须经过 S_Logging（严禁跳过）</li>
+                <li><span class="metric-badge metric-pass">P3</span> 完整的事件驱动流程（EventBus → Serializer → WASM → Renderer）
+                </li>
+                <li><span class="metric-badge metric-pass">P4</span> 错误处理和回退机制</li>
+            </ul>
+        </div>
+
+        <div class="test-grid">
+            <div class="test-panel">
+                <h3>📊 性能监控</h3>
+                <div id="performance-metrics">
+                    <p style="color: #888;">等待测试执行...</p>
+                </div>
+            </div>
+
+            <div class="test-panel">
+                <h3>🔍 状态流转验证</h3>
+                <div id="fsm-validation">
+                    <p style="color: #888;">等待测试执行...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="uid">用户 ID (UID):</label>
+            <input type="number" id="uid" value="99999" placeholder="Enter user ID">
+        </div>
+
+        <div class="form-group">
+            <label for="token">Token (最少 10 个字符):</label>
+            <input type="text" id="token" value="acceptance-test-token-2025" placeholder="Enter token (min 10 chars)">
+        </div>
+
+        <div>
+            <button onclick="runFullIntegrationTest()" class="success">🚀 运行完整集成测试</button>
+            <button onclick="runPerformanceTest()">⏱️ 性能压力测试</button>
+            <button onclick="runFSMValidationTest()" class="danger">🔍 FSM 违规测试</button>
+            <button onclick="showReports()">📋 查看详细报告</button>
+            <button onclick="clearConsole()">🗑️ 清空日志</button>
+        </div>
+
+        <h2>📊 测试输出：</h2>
+        <div id="console-output"></div>
+    </div>
+
+    <script type="module">
+        const outputDiv = document.getElementById('console-output');
+        const perfMetricsDiv = document.getElementById('performance-metrics');
+        const fsmValidationDiv = document.getElementById('fsm-validation');
+
+        // 拦截 console 输出
+        const originalLog = console.log;
+        const originalWarn = console.warn;
+        const originalError = console.error;
+
+        function addLogLine(message, type = 'info') {
+            const line = document.createElement('div');
+            line.className = `log-line log-${type}`;
+            line.textContent = message;
+            outputDiv.appendChild(line);
+            outputDiv.scrollTop = outputDiv.scrollHeight;
+        }
+
+        console.log = function (...args) {
+            originalLog.apply(console, args);
+            addLogLine(args.join(' '), 'info');
+        };
+
+        console.warn = function (...args) {
+            originalWarn.apply(console, args);
+            addLogLine('⚠️ ' + args.join(' '), 'warn');
+        };
+
+        console.error = function (...args) {
+            originalError.apply(console, args);
+            addLogLine('❌ ' + args.join(' '), 'error');
+        };
+
+        // 导入模块
+        import { AuthSerializer } from '../U9_domain/login/dc/AuthSerializer.ts';
+        import { AuthRenderer } from '../U9_domain/login/dc/AuthRenderer.ts';
+        import { perfMonitor } from '../U9_domain/login/utils/PerformanceMonitor.ts';
+        import { fsmValidator } from '../U9_domain/login/utils/FSMValidator.ts';
+        import { appLifecycleFSM, AppState, StateEvent } from '../U9_domain/login/fsm/AppLifecycleFSM.ts';
+        import { eventBus } from '../U11_event/EventBus.ts';
+        import { GlobalEventType } from '../U11_event/EventTypes.ts';
+
+        let isInitialized = false;
+
+        // 初始化系统
+        async function initializeSystem() {
+            if (isInitialized) return;
+
+            console.log('\n╔══════════════════════════════════════════════════════════╗');
+            console.log('║  🚀 Initializing Auth System...                         ║');
+            console.log('╚══════════════════════════════════════════════════════════╝\n');
+
+            // 监控 WASM 初始化性能
+            perfMonitor.start('WASM Initialization', 500); // 阈值 500ms
+
+            // 初始化 Serializer（会自动加载 WASM）
+            await AuthSerializer.init();
+
+            perfMonitor.end('WASM Initialization');
+
+            // 初始化 Renderer
+            AuthRenderer.init({
+                onLoggingStart: () => {
+                    console.log('🎨 [UI] Showing login loading...');
+                },
+                onLoginSuccess: (data) => {
+                    console.log(`🎨 [UI] Login successful! Welcome User ${data.uid}`);
+                    console.log(`🎨 [UI] Navigating to home page...`);
+                },
+                onLoginFailed: (data) => {
+                    console.log(`🎨 [UI] Login failed: ${data.reason}`);
+                },
+            });
+
+            // 监听 FSM 状态变化并记录到 Validator
+            appLifecycleFSM.onEnterState(AppState.S_Init, (state) => {
+                fsmValidator.recordTransition(appLifecycleFSM.getHistory().slice(-1)[0] || AppState.None, state, 'Bootstrap');
+            });
+            appLifecycleFSM.onEnterState(AppState.S_Logging, (state) => {
+                fsmValidator.recordTransition(AppState.S_Init, state, 'LoginRequest');
+            });
+            appLifecycleFSM.onEnterState(AppState.S_Ready, (state) => {
+                fsmValidator.recordTransition(AppState.S_Logging, state, 'LoginSuccess');
+            });
+
+            isInitialized = true;
+            console.log('✅ System initialization complete\n');
+        }
+
+        // 完整集成测试
+        window.runFullIntegrationTest = async function () {
+            console.log('\n╔══════════════════════════════════════════════════════════╗');
+            console.log('║  🧪 Running Full Integration Test                       ║');
+            console.log('╚══════════════════════════════════════════════════════════╝\n');
+
+            await initializeSystem();
+
+            // 清空之前的验证记录
+            fsmValidator.clear();
+            perfMonitor.clear();
+
+            const uid = parseInt(document.getElementById('uid').value);
+            const token = document.getElementById('token').value;
+
+            console.log('📝 Test Parameters:');
+            console.log(`  UID: ${uid}`);
+            console.log(`  Token: "${token}"\n`);
+
+            // 监控整个登录流程性能
+            perfMonitor.start('Full Login Flow', 1000);
+
+            // 发布登录请求
+            console.log('🔄 Publishing LOGIN_REQUESTED event...');
+            eventBus.publish(GlobalEventType.LOGIN_REQUESTED, { uid, token });
+
+            // 等待异步处理
+            await new Promise(resolve => setTimeout(resolve, 100));
+
+            perfMonitor.end('Full Login Flow');
+
+            // 验证 FSM
+            console.log('\n🔍 Validating state transitions...');
+            const isValid = fsmValidator.validate();
+
+            // 更新 UI
+            updatePerformanceMetrics();
+            updateFSMValidation(isValid);
+
+            console.log('\n✅ Integration test completed');
+        };
+
+        // 性能压力测试
+        window.runPerformanceTest = async function () {
+            console.log('\n╔══════════════════════════════════════════════════════════╗');
+            console.log('║  ⏱️ Running Performance Stress Test                      ║');
+            console.log('╚══════════════════════════════════════════════════════════╝\n');
+
+            await initializeSystem();
+            perfMonitor.clear();
+
+            const iterations = 10;
+            console.log(`🔄 Running ${iterations} login operations...\n`);
+
+            for (let i = 0; i < iterations; i++) {
+                perfMonitor.start(`Login ${i + 1}`, 100);
+                eventBus.publish(GlobalEventType.LOGIN_REQUESTED, {
+                    uid: 10000 + i,
+                    token: `stress-test-token-${i}`,
+                });
+                await new Promise(resolve => setTimeout(resolve, 50));
+                perfMonitor.end(`Login ${i + 1}`);
+            }
+
+            updatePerformanceMetrics();
+            console.log('\n✅ Performance test completed');
+        };
+
+        // FSM 违规测试
+        window.runFSMValidationTest = async function () {
+            console.log('\n╔══════════════════════════════════════════════════════════╗');
+            console.log('║  🔍 Running FSM Violation Test                           ║');
+            console.log('╚══════════════════════════════════════════════════════════╝\n');
+
+            fsmValidator.clear();
+
+            // 故意制造违规：跳过 S_Logging
+            console.log('⚠️ Attempting to skip S_Logging state...\n');
+            fsmValidator.recordTransition(AppState.None, AppState.S_Init, 'Bootstrap');
+            fsmValidator.recordTransition(AppState.S_Init, AppState.S_Ready, 'DirectJump'); // 非法！
+
+            const isValid = fsmValidator.validate();
+
+            updateFSMValidation(isValid);
+
+            if (!isValid) {
+                console.log('✅ Violation correctly detected!');
+            } else {
+                console.error('❌ Violation was NOT detected!');
+            }
+        };
+
+        // 显示详细报告
+        window.showReports = function () {
+            console.log(perfMonitor.generateReport());
+            console.log(fsmValidator.generateReport());
+        };
+
+        // 更新性能指标显示
+        function updatePerformanceMetrics() {
+            const metrics = perfMonitor.getAllMetrics();
+            if (metrics.length === 0) {
+                perfMetricsDiv.innerHTML = '<p style="color: #888;">No metrics recorded</p>';
+                return;
+            }
+
+            let html = '';
+            metrics.forEach(m => {
+                if (m.duration !== undefined) {
+                    const passed = !m.threshold || m.duration <= m.threshold;
+                    const className = passed ? 'metric-pass' : 'metric-fail';
+                    html += `<div class="metric-badge ${className}">${m.label}: ${m.duration.toFixed(2)}ms</div>`;
+                }
+            });
+            perfMetricsDiv.innerHTML = html;
+        }
+
+        // 更新 FSM 验证显示
+        function updateFSMValidation(isValid) {
+            const history = fsmValidator.getHistory();
+            const violations = fsmValidator.getViolations();
+
+            let html = '<div style="font-size: 12px;">';
+            html += `<strong>Status:</strong> <span class="metric-badge ${isValid ? 'metric-pass' : 'metric-fail'}">${isValid ? 'VALID' : 'INVALID'}</span><br><br>`;
+
+            html += `<strong>Transitions:</strong> ${history.length}<br>`;
+            html += `<strong>Violations:</strong> ${violations.length}<br><br>`;
+
+            if (violations.length > 0) {
+                html += '<strong>Details:</strong><br>';
+                violations.forEach(v => {
+                    html += `<span style="color: #f48771;">• ${v}</span><br>`;
+                });
+            }
+
+            html += '</div>';
+            fsmValidationDiv.innerHTML = html;
+        }
+
+        window.clearConsole = function () {
+            outputDiv.innerHTML = '';
+            console.log('Console cleared.');
+        };
+
+        // 页面加载完成
+        window.addEventListener('load', () => {
+            console.log('📄 Day 5 Full Integration Test Page loaded.');
+            console.log('Click "运行完整集成测试" to start acceptance testing.\n');
+        });
+    </script>
+</body>
+
+</html>

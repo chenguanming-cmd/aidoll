@@ -1,0 +1,1 @@
+export const P_0_C_8_U6_assets = {};

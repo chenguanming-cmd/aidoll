@@ -1,0 +1,40 @@
+<template>
+  <div
+    v-if="props.visible"
+    :style="combinedStyle"
+    @click="handleClick"
+    v-on="interactionHandlers"
+  >
+    <img 
+      :src="iconPath" 
+      alt="聊天按钮" 
+      style="width: 100%; height: 100%; object-fit: contain;"
+    >
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { computed } from 'vue';
+import type { CSSProperties } from 'vue';
+import { useControl } from './P_3_C_3_control';
+import { IProps, IEmits } from './P_3_C_3_inside_Obj';
+import { layoutStyle } from './P_3_C_3_inside_UI';
+import { iconPath } from './P_3_C_3_U6_assets';
+import { useInteractionEffect } from '../../../U7_utils/Animate/A0001';
+
+const props = defineProps<IProps>();
+const emit = defineEmits<IEmits>();
+
+const { handleClick } = useControl(props, emit);
+
+// 调用驱动器，并传入在 JSON 中定义的动画名称
+const { interactionStyle, interactionHandlers } = useInteractionEffect('standardButtonHover');
+
+// 将组件自身布局与从驱动器获取的动画样式合并
+const combinedStyle = computed(() => {
+  return {
+    ...layoutStyle,
+    ...(interactionStyle.value as CSSProperties)
+  };
+});
+</script>

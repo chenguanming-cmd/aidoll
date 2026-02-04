@@ -1,0 +1,33 @@
+{
+  "name": "Dimensionality",
+  "id": "dimension",
+  "containerStyle": {
+    "perspective": "400px"
+  },
+  "elements": [
+    {
+      "selector": "main",
+      "style": {
+        "width": "190px",
+        "height": "60px",
+        "background": "#fff",
+        "borderRadius": "4px"
+      },
+      "animation": {
+        "name": "dimension",
+        "duration": "1s",
+        "timingFunction": "ease-in-out",
+        "iterationCount": "infinite",
+        "direction": "alternate"
+      },
+      "keyframes": {
+        "0%": {
+          "transform": "rotateX(0deg)"
+        },
+        "100%": {
+          "transform": "rotateX(-90deg)"
+        }
+      }
+    }
+  ]
+}

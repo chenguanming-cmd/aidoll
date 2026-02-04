@@ -1,0 +1,14 @@
+{
+  "animationId": "A0007",
+  "animationName": "打字机动画",
+  "description": "文本从左到右逐字出现",
+  "keyframes": [
+    { "width": "0" },
+    { "width": "100%" }
+  ],
+  "options": {
+    "duration": 500,
+    "easing": "steps(30, end)",
+    "iterations": 1
+  }
+}

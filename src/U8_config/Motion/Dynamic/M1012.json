@@ -1,0 +1,4 @@
+{
+  "id": "M1012",
+  "equation": "cos(sin(t)*tan(t*PI)*PI/8)"
+}

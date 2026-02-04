@@ -1,0 +1,21 @@
+{
+  "id": "M2006",
+  "name": "rumbleLevel1",
+  "keyframes": {
+    "0%": {
+      "transform": "translateX(-50%) translateY(-50%) rotate(0deg) scale(1)"
+    },
+    "25%": {
+      "transform": "translateX(-51%) translateY(-52%) rotate(-1deg) scale(1.1)"
+    },
+    "50%": {
+      "transform": "translateX(-50%) translateY(-50%) rotate(0deg) scale(1.05)"
+    },
+    "75%": {
+      "transform": "translateX(-48%) translateY(-49%) rotate(1deg) scale(1.07)"
+    },
+    "100%": {
+      "transform": "translateX(-50%) translateY(-50%) rotate(0deg) scale(1)"
+    }
+  }
+}

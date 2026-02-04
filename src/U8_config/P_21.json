@@ -1,0 +1,49 @@
+{
+  "mask": {
+    "speed": 52,
+    "padding": 20,
+    "jitter": 0.25,
+    "tearOrder": "top-down",
+    "tearSequence": [1, 2, 3, 4]
+  },
+  "videoBreath": {
+    "base": 1,
+    "amplitude": 0.5,
+    "periodMs": 1000,
+    "clampMin": 1
+  },
+  "imageCinemotion": {
+    "swayPx": 15,
+    "scaleAmp": 0.1,
+    "periodMs": 1000,
+    "rotateDeg": 2.5
+  },
+  "startText": {
+    "split": "chars",
+    "staggerMs": 50,
+    "durationMs": 600,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "from": { "opacity": 0, "y": 40, "scale": 0.95 },
+    "to":   { "opacity": 1, "y": 0,  "scale": 1.00 }
+  },
+  "mouseBurst": {
+    "sparkColor": ["#ff7abf", "#ff57a6", "#ff9ed1", "#ffa3c8", "#ff6fb1"],
+    "sparkSize": 12,
+    "sparkRadius": 80,
+    "sparkCount": 32,
+    "duration": 650,
+    "easing": "ease-out",
+    "extraScale": 1.1,
+    "zIndex": 460,
+    "triggerEvent": "pointerdown",
+
+    "shape": "heart",
+    "jitterAngle": 0.4,
+    "jitterRadius": 0.55,
+
+    "heartSize": 16,
+    "heartSpinMin": -1.8,
+    "heartSpinMax": 1.8,
+    "heartScaleJitter": 0.5
+  }
+}

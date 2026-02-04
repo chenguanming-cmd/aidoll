@@ -1,0 +1,4 @@
+{
+  "id": "M1007",
+  "equation": "cos(sin(t*3))*sin(t*0.2)"
+}

@@ -1,0 +1,1 @@
+export const imagePath = '/static/images/P_16/P_16_E_9.png';

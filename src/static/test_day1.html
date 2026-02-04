@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 1 Verification - Event Bus & FSM Test</title>
+  <style>
+    body {
+      font-family: 'Consolas', 'Monaco', monospace;
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 20px;
+      margin: 0;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h1 {
+      color: #569cd6;
+      border-bottom: 2px solid #569cd6;
+      padding-bottom: 10px;
+    }
+    .info-box {
+      background: #2d2d2d;
+      border-left: 4px solid #4ec9b0;
+      padding: 15px;
+      margin: 20px 0;
+    }
+    .info-box h2 {
+      margin-top: 0;
+      color: #4ec9b0;
+    }
+    button {
+      background: #0e639c;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 4px;
+      margin: 10px 5px;
+    }
+    button:hover {
+      background: #1177bb;
+    }
+    button:active {
+      background: #005a9e;
+    }
+    #console-output {
+      background: #000;
+      color: #0f0;
+      padding: 15px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 14px;
+      max-height: 600px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    .log-line {
+      margin: 2px 0;
+    }
+    .log-info { color: #4ec9b0; }
+    .log-warn { color: #dcdcaa; }
+    .log-error { color: #f48771; }
+    .log-success { color: #4ec9b0; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧪 Day 1 Verification Test Suite</h1>
+    
+    <div class="info-box">
+      <h2>📋 测试说明</h2>
+      <p>本测试验证 EventBus 和 AppLifecycleFSM 的集成：</p>
+      <ul>
+        <li>✅ 事件发布/订阅机制</li>
+        <li>✅ 状态机基础流转（None → S_Init → S_Logging → S_Ready）</li>
+        <li>✅ 非法状态转换拦截</li>
+        <li>✅ 登录失败回退流程</li>
+        <li>✅ EventBus + FSM 完整集成</li>
+      </ul>
+    </div>
+
+    <div>
+      <button onclick="runTests()">🚀 运行所有测试</button>
+      <button onclick="clearConsole()">🗑️ 清空控制台</button>
+      <button onclick="window.open('', '_blank').console.log('Check real browser console')">🔍 打开浏览器控制台</button>
+    </div>
+
+    <h2>📊 测试输出：</h2>
+    <div id="console-output"></div>
+  </div>
+
+  <script type="module">
+    // 拦截 console 输出并显示在页面上
+    const outputDiv = document.getElementById('console-output');
+    const originalLog = console.log;
+    const originalWarn = console.warn;
+    const originalError = console.error;
+
+    function addLogLine(message, type = 'info') {
+      const line = document.createElement('div');
+      line.className = `log-line log-${type}`;
+      line.textContent = message;
+      outputDiv.appendChild(line);
+      outputDiv.scrollTop = outputDiv.scrollHeight;
+    }
+
+    console.log = function(...args) {
+      originalLog.apply(console, args);
+      addLogLine(args.join(' '), 'info');
+    };
+
+    console.warn = function(...args) {
+      originalWarn.apply(console, args);
+      addLogLine('⚠️ ' + args.join(' '), 'warn');
+    };
+
+    console.error = function(...args) {
+      originalError.apply(console, args);
+      addLogLine('❌ ' + args.join(' '), 'error');
+    };
+
+    // 导入测试模块
+    import { Day1Verification } from '../U9_domain/login/tests/Day1Verification.ts';
+
+    // 全局暴露测试函数
+    window.runTests = () => {
+      outputDiv.innerHTML = '';
+      console.log('='.repeat(60));
+      console.log('🚀 Starting Day 1 Verification Tests...');
+      console.log('='.repeat(60));
+      try {
+        Day1Verification.runAll();
+        console.log('\n' + '='.repeat(60));
+        console.log('✅ All tests completed! Check results above.');
+        console.log('='.repeat(60));
+      } catch (error) {
+        console.error('Test execution failed:', error);
+      }
+    };
+
+    window.clearConsole = () => {
+      outputDiv.innerHTML = '';
+      console.log('Console cleared.');
+    };
+
+    // 页面加载完成后自动运行测试
+    window.addEventListener('load', () => {
+      console.log('📄 Page loaded. Click "运行所有测试" to start tests.');
+      console.log('Or type `runTests()` in the browser console.\n');
+    });
+  </script>
+</body>
+</html>

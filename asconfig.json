@@ -1,0 +1,20 @@
+{
+    "targets": {
+        "release": {
+            "outFile": "public/preload_engine.wasm",
+            "optimizeLevel": 3,
+            "shrinkLevel": 1,
+            "sourceMap": false
+        },
+        "debug": {
+            "outFile": "public/preload_engine.debug.wasm",
+            "optimizeLevel": 0,
+            "shrinkLevel": 0,
+            "sourceMap": true
+        }
+    },
+    "options": {
+        "bindings": "raw",
+        "exportRuntime": true
+    }
+}

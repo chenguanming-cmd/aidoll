@@ -1,0 +1,29 @@
+{
+  "characterSets": [
+    {
+      "villainImgUrl": "/static/images/P_4/P_4_E_5.png",
+      "heroineImgUrl": "/static/images/P_4/P_4_E_6.png",
+      "actTitle": "篡夺者的末路悲歌，拯救莉莉丝",
+      "startLineId": "A0300000101"
+    },
+    {
+      "villainImgUrl": "/static/images/P_4/P_4_E_7.png",
+      "heroineImgUrl": "/static/images/P_4/P_4_E_8.png",
+      "actTitle": "伪善议员的末日，拯救克莱尔",
+      "startLineId": "A0900000101"
+    },
+    {
+      "villainImgUrl": "/static/images/P_4/P_4_E_9.png",
+      "heroineImgUrl": "/static/images/P_4/P_4_E_10.png",
+      "actTitle": "疯狂博士的绝唱，拯救伊莱亚斯",
+      "startLineId": "A1400000101"
+    },
+    {
+      "villainImgUrl": "/static/images/P_4/P_4_E_11.png",
+      "heroineImgUrl": "/static/images/P_4/P_4_E_12.png",
+      "actTitle": "情报魅影的破灭，拯救艾拉",
+      "startLineId": "A2000000101"
+    }
+  ],
+  "scriptTitle": "Noctis City"
+}

@@ -1,0 +1,99 @@
+{
+  "R01": {
+    "name": "雷克斯",
+    "type": "玩家",
+    "components": {
+      "container": "P_3_C_4",
+      "nameDisplay": "P_3_C_6",
+      "emotionImage": "P_3_C_5",
+      "dialogueButton": "P_3_C_23"
+    }
+  },
+  "R02": {
+    "name": "莉莉丝",
+    "type": "女主角1",
+    "components": {
+      "container": "P_3_C_8",
+      "nameDisplay": "P_3_C_10",
+      "emotionImage": "P_3_C_9",
+      "dialogueButton": "/"
+    }
+  },
+  "R03": {
+    "name": "克莱尔",
+    "type": "女主角2",
+    "components": {
+      "container": "P_3_C_8",
+      "nameDisplay": "P_3_C_10",
+      "emotionImage": "P_3_C_9",
+      "dialogueButton": "/"
+    }
+  },
+  "R04": {
+    "name": "塞勒涅",
+    "type": "女主角3",
+    "components": {
+      "container": "P_3_C_8",
+      "nameDisplay": "P_3_C_10",
+      "emotionImage": "P_3_C_9",
+      "dialogueButton": "/"
+    }
+  },
+  "R05": {
+    "name": "艾拉",
+    "type": "女主角4",
+    "components": {
+      "container": "P_3_C_8",
+      "nameDisplay": "P_3_C_10",
+      "emotionImage": "P_3_C_9",
+      "dialogueButton": "/"
+    }
+  },
+  "R06": {
+    "name": "马库斯",
+    "type": "反派1",
+    "components": {
+      "container": "P_3_C_13",
+      "nameDisplay": "P_3_C_15",
+      "emotionImage": "P_3_C_14",
+      "dialogueButton": "/"
+    }
+  },
+  "R07": {
+    "name": "瓦伦丁",
+    "type": "反派2",
+    "components": {
+      "container": "P_3_C_13",
+      "nameDisplay": "P_3_C_15",
+      "emotionImage": "P_3_C_14",
+      "dialogueButton": "/"
+    }
+  },
+  "R08": {
+    "name": "夜博士",
+    "type": "反派3",
+    "components": {
+      "container": "P_3_C_13",
+      "nameDisplay": "P_3_C_15",
+      "emotionImage": "P_3_C_14",
+      "dialogueButton": "/"
+    }
+  },
+  "R09": {
+    "name": "薇薇安",
+    "type": "反派4",
+    "components": {
+      "container": "P_3_C_13",
+      "nameDisplay": "P_3_C_15",
+      "emotionImage": "P_3_C_14",
+      "dialogueButton": "/"
+    }
+  },
+  "narrator": {
+    "name": "旁白",
+    "type": "narrator",
+    "components": {
+      "dialogueBubble": "P_3_C_12"
+    }
+  }
+}

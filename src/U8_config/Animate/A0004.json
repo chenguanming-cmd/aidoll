@@ -1,0 +1,10 @@
+{
+  "animationName": "图片退出特效",
+  "keyframes": [
+    { "filter": "brightness(1)", "transform": "scale(1)", "offset": 0},
+    { "filter": "brightness(0)", "transform": "scale(0.9)", "offset": 1}
+  ],
+  "duration": 1500,
+  "easing": "ease-in",
+  "iterations": 1
+}

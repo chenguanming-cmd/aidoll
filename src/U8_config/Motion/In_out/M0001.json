@@ -1,0 +1,38 @@
+{
+  "name": "Easing",
+  "id": "easing",
+  "containerStyle": {
+    "overflow": "hidden",
+    "width": "200px"
+  },
+  "elements": [
+    {
+      "selector": "main",
+      "style": {
+        "width": "80px",
+        "height": "80px",
+        "background": "#fff",
+        "borderRadius": "4px",
+        "display": "block"
+      },
+      "animation": {
+        "name": "easing",
+        "duration": "2s",
+        "timingFunction": "ease-out",
+        "iterationCount": "infinite",
+        "direction": "normal"
+      },
+      "keyframes": {
+        "0%": {
+          "transform": "translateX(-120px)"
+        },
+        "75%": {
+          "transform": "translateX(40px)"
+        },
+        "100%": {
+          "transform": "translateX(250px)"
+        }
+      }
+    }
+  ]
+}

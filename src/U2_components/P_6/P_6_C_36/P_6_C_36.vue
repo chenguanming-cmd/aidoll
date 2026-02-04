@@ -1,0 +1,1 @@
+<template>  <div :style="textStyle">    {{ props.price }}  </div></template><script lang="ts" setup>import { IProps } from './P_6_C_36_inside_Obj';import { useComponentStyles } from './P_6_C_36_inside_UI';const props = defineProps<IProps>();const { textStyle } = useComponentStyles(props);</script>

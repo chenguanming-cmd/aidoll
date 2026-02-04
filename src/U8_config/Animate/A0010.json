@@ -1,0 +1,20 @@
+{
+  "animationName": "infinite-bounce",
+  "duration": "2s",
+  "timingFunction": "ease-in-out",
+  "iterationCount": "infinite",
+  "keyframes": [
+    {
+      "offset": 0,
+      "transform": "translateY(0)"
+    },
+    {
+      "offset": 0.5,
+      "transform": "translateY(-10px)"
+    },
+    {
+      "offset": 1,
+      "transform": "translateY(0)"
+    }
+  ]
+}

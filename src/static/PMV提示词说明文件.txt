@@ -1,0 +1,158 @@
+PMV（图片卡点视频引擎）需求：
+U9_domain层
+EventType	描述
+D2_1_SetResources	设置资源: 加载并验证用于混剪的音频和图片序列。
+D2_2_ConfigVideo	整合配置：音乐关键卡点匹配的图片、镜头动画运动、图层
+想要的效果是随机角色图片分图层秩序入场出场，并搭配动画效果
+卡点1入场背景层（P03 添加高斯模糊）、卡点2入场 中间层（P02）、卡点3入场// 前景层（P01），卡点4、5、6依次出场，下一轮卡点依次类推。每次出场的P03和P02需保持角色ID和图片ID一致，P01保持P03、P02的角色ID一致即可。
+D2_3_GenerateBaseStream	生成基础流: 核心步骤。读取配置，结合时间线、图片、镜头运动参数。
+D2_4_ApplyVFXLayer	应用视觉特效层: 为视频帧流叠加一层视觉特效
+D2_5_RenderVideo	渲染输出视频: 将最终处理好的帧流与音频合并，编码并输出为视频文件
+
+U4_store层
+聚合层Store编号	聚合层Store名称	领域层Store编号	领域层Store名称
+S_107	混剪与视频生成管理	S_20_1	资源输入
+/	/	S_20_2	视频特征处理
+/	/	S_20_3	镜头运动配置
+/	/	S_20_4	视觉特效配置
+/	/	S_20_5	渲染与输出
+/	/	S_20_6	流程状态管理
+
+U2_components层 
+页面ID	页面名称	逻辑组件ID	逻辑组件名称	包含关联的元素ID	父组件ID
+P_20	视频播放页	P_20_C_1	播放器展示区	/	/
+P_20	视频播放页	P_20_C_2	图片1	P_20_E_1	P_20_C_1
+P_20	视频播放页	P_20_C_3	图片2	P_20_E_2	P_20_C_1
+P_20	视频播放页	P_20_C_4	图片3	P_20_E_3	P_20_C_1
+
+代码层目录
+    ├── U1_Pages/ 
+......
+    │  ├── P_20.vue
+    ├── U2_components/ 
+    │  ├──P_20/
+    │  │ ├── P_20_C_1/ 组件按页面+组件编码归集
+    │  │ │ ├── P_20_C_1.vue 负责改组件的加载，负责加载子组件，所有方法，所有接口（仅负责加载！）
+    │  │ │ ├── P_20_C_1_control.ts 组件内的总管，负责所有逻辑编排
+    │  │ │ ├── P_20_C_1_inside_Obj.ts 组件内部全部对象管理
+    │  │ │ ├── P_20_C_1_inside_State.ts 组件内部状态
+    │  │ │ ├── P_20_C_1_inside_UI.ts 组件内部样式
+    │  │ │ ├── P_20_C_1_inside_utils.ts 组件内部utils函数
+    │  │ │ ├── P_20_C_1_U3_api.ts  只写接口和传递的对象，不写其他东西
+    │  │ │ ├── P_20_C_1_U4_store.ts 只写接口和传递的对象，不写其他东西
+    │  │ │ ├── P_20_C_1_U5_router.ts 只写接口和传递的对象，不写其他东西
+    │  │ │ ├── P_20_C_1_U6_assets.ts 只写接口和传递的对象，不写其他东西
+    │  │ │ ├── P_20_C_1_U7_utils.ts 只写接口和传递的对象，不写其他东西
+    │  │ │ ├── P_20_C_1_U9_domain.ts 只写接口和传递的对象，不写其他东西
+    │  │ │ ├── P_20_C_1_U10_service.ts 只写接口和传递的对象，不写其他东西
+    │  │ ├── P_20_C_2/
+......
+    ├── U4_store/ 
+    │  ├──S_107/
+    │  │ ├── S_20_3.ts
+    │  │ ├── S_20_4.ts
+    │  │ ├── S_20_5.ts
+    │  │ ├── S_20_6.ts
+    │  │ ├── S_20_7.ts
+    │  ├── S_107.ts
+......
+    ├── U9_domain/ 
+    │  ├── D2/ 
+    │  │ ├── D2_1_SetResources/
+    │  │ ├── D2_1_core.ts
+    │  │ └── D2_1_ui.ts
+    │  ├── D2_2_ConfigVideo/
+    │  │ ├── D2_2_core.ts
+    │  │ └── D2_2_ui.ts
+    │  ├── D2_3_GenerateBaseStream/
+    │  │ ├── D2_3_core.ts
+    │  │ ├── D2_3_data.ts
+    │  │ └── D2_3_ui.ts
+    │  ├── D2_4_ApplyVFXLayer/
+    │  │ ├── D2_4_core.ts
+    │  │ └── D2_4_ui.ts
+    │  ├── D2_5_RenderVideo/
+    │  │ ├── D2_5_core.ts
+    │  │ └── D2_5_ui.ts
+    │  ├── D2_MontageMachine.ts
+    │  ├── D2_common_types.ts
+
+音乐用的是wav，图片是png
+图片音乐路径示例：
+"D:\00.前端代码\Aidoll20250912\static\PMV\Music\0001_part_1.wav"
+"D:\00.前端代码\Aidoll20250912\static\PMV\P03\R02\A0801010300.png"
+
+图片入场动画用
+"D:\00.前端代码\Aidoll20250912\U7_utils\Motion\In_out\M0004.ts"
+import { createCssPlayer, ApplyCSSAnimationOptions, CSSAnimationData } from '../abstractions';
+const animationData: CSSAnimationData = {
+  id: "M0004",
+  name: "parallax",
+  keyframes: {
+    "0%": { "transform": "translateY(-20px)" },
+    "100%": { "transform": "translateY(20px)" }
+  }
+};
+
+const player = createCssPlayer(animationData);
+
+export function playM0004(element: HTMLElement, options: ApplyCSSAnimationOptions = {}) {
+  const finalOptions = { duration: '1s', timingFunction: 'ease-in-out', direction: 'alternate', iterationCount: 'infinite', ...options };
+  player.play(element, finalOptions);
+}
+
+图片动效动画用
+"D:\00.前端代码\Aidoll20250912\U7_utils\Motion\Dynamic\M1001.ts"
+import { animateWithEquation, AnimationController } from '../abstractions';
+const EQUATION = 'sin(t)';
+export interface M1001Options {
+  duration: number;
+  onUpdate: (value: number, progress: number) => void;
+  onComplete?: () => void;
+}
+export function playM1001(options: M1001Options): AnimationController {
+  return animateWithEquation({
+    ...options,
+    equation: EQUATION,
+  });
+}
+
+图片出场用
+"D:\00.前端代码\Aidoll20250912\U7_utils\Motion\In_out\M0001.ts"
+import { createCssPlayer, ApplyCSSAnimationOptions, CSSAnimationData } from '../abstractions';
+const animationData: CSSAnimationData = {
+  id: "M0004",
+  name: "parallax",
+  keyframes: {
+    "0%": { "transform": "translateY(-20px)" },
+    "100%": { "transform": "translateY(20px)" }
+  }
+};
+
+我的音乐配置表"D:\00.前端代码\Aidoll20250912\static\PMV\music.xlsx"
+音乐ID
+0001_part_1
+0001_part_2
+0001_part_3
+0001_part_4
+0001_part_5
+......
+
+我的图片配置表"D:\00.前端代码\Aidoll20250912\static\PMV\Configuration_table.xlsx"
+库ID	角色ID	图片ID
+P03	R03	A1403040200
+P03	R03	A1403030600
+P03	R03	A1403020100
+P03	R03	A1402050300
+P03	R03	A1402030100
+.....
+
+音乐卡点表"D:\00.前端代码\Aidoll20250912\static\PMV\Music_table\0001_part_1.xlsx"
+音乐编号	总时长(s)	全局估算BPM	频段编号	频段中心BPM	卡点标记编号	卡点时间码(s)	与上一个卡点间隔(s)	即时BPM
+0001_part_1.wav	15	133.93	1	129.63	1	0.864		131.78
+0001_part_1.wav	15	133.93	1	129.63	2	1.408	0.544	110.29
+0001_part_1.wav	15	133.93	1	129.63	3	1.867	0.459	130.81
+0001_part_1.wav	15	133.93	1	129.63	4	2.325	0.459	130.81
+0001_part_1.wav	15	133.93	1	129.63	5	2.784	0.459	130.81
+......
+

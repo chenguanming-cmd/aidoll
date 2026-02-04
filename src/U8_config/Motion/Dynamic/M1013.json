@@ -1,0 +1,4 @@
+{
+  "id": "M1013",
+  "equation": "sin(tan(t)*pow(sin(t),10))"
+}

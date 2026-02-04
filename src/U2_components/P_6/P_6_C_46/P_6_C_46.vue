@@ -1,0 +1,1 @@
+<template>  <img     :src="props.imageUrl"     :style="imageStyle"    alt="聊天室背景图"   ></template><script lang="ts" setup>import { IProps } from './P_6_C_46_inside_Obj';import { useComponentStyles } from './P_6_C_46_inside_UI';const props = defineProps<IProps>();const { imageStyle } = useComponentStyles(props);</script>

@@ -1,0 +1,498 @@
+我需要你帮我生成vue3的剧情播放器的json配置文件，阅读以下需求，我需要怎么配置，才能让我的组件正确调用json数据。
+
+这些表格是剧情页的配置表：
+"D:\00.前端代码\Aidoll20250628\static\A06_Configuration_table\Beats_binding_data.xlsx"
+"D:\00.前端代码\Aidoll20250628\static\A06_Configuration_table\Lins_binding_data.xlsx"
+"D:\00.前端代码\Aidoll20250628\static\A06_Configuration_table\Option_binding_data.xlsx"
+"D:\00.前端代码\Aidoll20250628\static\A06_Configuration_table\Role_binding_component.xlsx"
+"D:\00.前端代码\Aidoll20250628\static\A06_Configuration_table\Story_code.xlsx"
+
+**表内容说明**
+剧情编号说明：
+A0101010101（A01节拍01选项01分支节拍01分镜01台词）
+每个分镜编号都匹配一个图片、音效（例如：A0100000200.png，A0100000200.mp3）
+
+Beats_binding_data.xlsx（这个是章节标题的编码映射表）：
+节拍编号	章节名称	前端组件编号
+A0100000000	第一章. 夜王归来复仇序曲	P_3_C_19
+A0200000000	第二章. 罪恶都市的猎物们	P_3_C_19
+A0300000000	第三章. 昔日副手的公开羞辱	P_3_C_19
+A0400000000	第四章. 不甘人下的蛇蝎美人	P_3_C_19
+A0500000000	第五章. 致命诱惑与魔鬼低语	P_3_C_19
+A0600000000	第六章. 征服始于强权的亲吻	P_3_C_19
+......
+
+Lins_binding_data.xlsx（这个是台词编号和表情组件）：
+台词编号	表情图片编号	表情音效编号
+A0100000201	A0100000201_R01_EM51	A0100000201_R01_ES51
+A0100000203	A0100000203_R01_EM30	A0100000203_R01_ES30
+A0100000205	A0100000205_R01_EM51	A0100000205_R01_ES51
+A0100000302	A0100000302_R06_EM15	A0100000302_R06_ES15
+A0100000303	A0100000303_R01_EM47	A0100000303_R01_ES47
+A0100000305	A0100000305_R06_EM13	A0100000305_R06_ES13
+......
+
+Option_binding_data.xlsx（这个是选项台词映射表，当读取到A0800000607、A1400000607、A2000000607、A2600000607时，显示在问题容器组件P_3_C_30内的组件，不显示任何台词容器组件。）：
+台词编号	前端问题组件编号	前端选项组件编号	触发跳转至分镜
+A0800000607	P_3_C_31	/	/
+A0800000608	/	P_3_C_26	A0801010100
+A0800000609	/	P_3_C_27	A0802010100
+A0800000610	/	P_3_C_28	A0803010100
+A0800000611	/	P_3_C_29	A0900000100
+A1400000607	P_3_C_31	/	/
+A1400000608	/	P_3_C_26	A1401010100
+A1400000609	/	P_3_C_27	A1402010100
+A1400000610	/	P_3_C_28	A1403010100
+A1400000611	/	P_3_C_29	A1500000100
+A2000000607	P_3_C_31	/	/
+A2000000608	/	P_3_C_26	A2001010100
+A2000000609	/	P_3_C_27	A2002010100
+A2000000610	/	P_3_C_28	A2003010100
+A2000000611	/	P_3_C_29	A2100000100
+A2600000607	P_3_C_31	/	/
+A2600000608	/	P_3_C_26	A2601010100
+A2600000609	/	P_3_C_27	A2602010100
+A2600000610	/	P_3_C_28	A2603010100
+A2600000611	/	P_3_C_29	A2700000100
+
+Role_binding_component.xlsx（这个是角色编号和各组件关系映射表）：
+角色定位	角色编号	角色姓名	容器前端组件编号	台词内容前端组件编号	台词按钮前端组件编号	姓名前端组件编号	表情图片前端组件编号
+玩家	R01	雷克斯	P_3_C_4	P_3_C_7	P_3_C_23	P_3_C_6	P_3_C_5
+女主角1	R02	莉莉丝	P_3_C_8	P_3_C_11	/	P_3_C_10	P_3_C_9
+女主角2	R03	克莱尔	P_3_C_8	P_3_C_11	/	P_3_C_10	P_3_C_9
+女主角3	R04	塞勒涅	P_3_C_8	P_3_C_11	/	P_3_C_10	P_3_C_9
+女主角4	R05	艾拉	P_3_C_8	P_3_C_11	/	P_3_C_10	P_3_C_9
+反派1	R06	马库斯	P_3_C_13	P_3_C_16	/	P_3_C_15	P_3_C_14
+反派2	R07	瓦伦丁	P_3_C_13	P_3_C_16	/	P_3_C_15	P_3_C_14
+反派3	R08	夜博士	P_3_C_13	P_3_C_16	/	P_3_C_15	P_3_C_14
+反派4	R09	薇薇安	P_3_C_13	P_3_C_16	/	P_3_C_15	P_3_C_14
+
+Story_code.xlsx(这里是所有的台词编号)：
+分镜编号
+A0100000100
+A0100000200
+A0100000300
+A0100000400
+A0100000500
+A0100000600
+A0200000100
+......
+
+这些是剧情页的素材配置项（里面的图片或者音频文件缺失的话，可以写个缺失日志不用报错，方便测试后续会加上素材内容）：
+台词"D:\00.前端代码\Aidoll20250628\static\A01_Story_lines"
+章节背景音乐"D:\00.前端代码\Aidoll20250628\static\A02_Music"
+剧本分镜音效"D:\00.前端代码\Aidoll20250628\static\A03_Sound"
+剧本分镜图片"D:\00.前端代码\Aidoll20250628\static\A04_Story_images"
+台词表情图片"D:\00.前端代码\Aidoll20250628\static\A05_Emoji_images"
+台词表情图片"D:\00.前端代码\Aidoll20250628\static\A07_Emoji_sounds"
+
+台词表文件一共有这些：
+"D:\00.前端流程\00.完整前端流程-0620\04.前端功能测试流程0704\数据配置文件\NoctisCity\A01_Story_lines\main_lines.xlsx"
+"D:\00.前端流程\00.完整前端流程-0620\04.前端功能测试流程0704\数据配置文件\NoctisCity\A01_Story_lines\R02_1_lines.xlsx"
+"D:\00.前端流程\00.完整前端流程-0620\04.前端功能测试流程0704\数据配置文件\NoctisCity\A01_Story_lines\R02_2_lines.xlsx"
+"D:\00.前端流程\00.完整前端流程-0620\04.前端功能测试流程0704\数据配置文件\NoctisCity\A01_Story_lines\R02_3_lines.xlsx"
+"D:\00.前端流程\00.完整前端流程-0620\04.前端功能测试流程0704\数据配置文件\NoctisCity\A01_Story_lines\R03_1_lines.xlsx"
+"D:\00.前端流程\00.完整前端流程-0620\04.前端功能测试流程0704\数据配置文件\NoctisCity\A01_Story_lines\R03_2_lines.xlsx"
+"D:\00.前端流程\00.完整前端流程-0620\04.前端功能测试流程0704\数据配置文件\NoctisCity\A01_Story_lines\R03_3_lines.xlsx"
+"D:\00.前端流程\00.完整前端流程-0620\04.前端功能测试流程0704\数据配置文件\NoctisCity\A01_Story_lines\R04_1_lines.xlsx"
+"D:\00.前端流程\00.完整前端流程-0620\04.前端功能测试流程0704\数据配置文件\NoctisCity\A01_Story_lines\R04_2_lines.xlsx"
+"D:\00.前端流程\00.完整前端流程-0620\04.前端功能测试流程0704\数据配置文件\NoctisCity\A01_Story_lines\R05_1_lines.xlsx"
+"D:\00.前端流程\00.完整前端流程-0620\04.前端功能测试流程0704\数据配置文件\NoctisCity\A01_Story_lines\R05_2_lines.xlsx"
+"D:\00.前端流程\00.完整前端流程-0620\04.前端功能测试流程0704\数据配置文件\NoctisCity\A01_Story_lines\R05_3_lines.xlsx"
+
+台词表内容示例如下（根据台词序号和台词角色编号可以跟上述的映射关系绑定）：
+台词序号	角色编号	角色	角色说话神情状态	台词内容
+A0100000101	/	旁白	/	蛰伏多年，夜王归来。
+A0100000102	/	旁白	/	夜烬城，罪恶的心脏。
+A0100000103	/	旁白	/	霓虹之下，暗流涌动。
+A0100000104	/	旁白	/	他眼中复仇火焰燃烧。
+A0100000105	/	旁白	/	失去的，将悉数夺回。
+A0100000106	/	旁白	/	君临之路，由此开始。
+A0100000201	R01	雷克斯	冷峻低语	夜烬城，我回来了。
+A0100000202	/	旁白	/	风中带着铁锈和血腥。
+A0100000203	R01	雷克斯	眼神坚定	那些背叛我的渣滓。
+A0100000204	/	旁白	/	他眼底寒光一闪而过。
+A0100000205	R01	雷克斯	语气决绝	百倍奉还，一个不留。
+A0100000206	/	旁白	/	掌控一切的欲望燃烧。
+A0100000301	/	旁白	/	背叛的伤痕，灼心蚀骨。
+A0100000302	R06	马库斯（回忆）	得意狂笑	永别了，‘夜王’！
+A0100000303	R01	雷克斯（回忆）	难以置信	（你…为什么…）
+......
+
+其中最特殊的是R01角色，他的台词内容会先显示在按钮组件上，触发按钮后，传递相关行数据如（A0100000203	R01	雷克斯	眼神坚定	那些背叛我的渣滓。）给容器组件显示相关数据。其中台词表的‘角色说话神情状态’在前端没有对应的组件，可以不显示。
+
+R02至R09都是自动将数据给到容器组件进行播放。
+其他没有角色编号的一律按照旁白处理，于组件P_3_C_12上显示。
+
+组件需求表
+页面ID	页面名称	逻辑组件ID	逻辑组件名称	组件功能需求描述
+P_3	剧情页	P_3_C_4	玩家台词容器	获取玩家台词状态
+P_3	剧情页	P_3_C_5	玩家表情图片	显示当前玩家台词的表情图片
+P_3	剧情页	P_3_C_6	玩家名字	显示玩家的名字
+P_3	剧情页	P_3_C_7	玩家台词气泡	显示玩家的台词内容
+P_3	剧情页	P_3_C_8	女主角台词容器	获取女主角台词状态
+P_3	剧情页	P_3_C_9	角色表情图片	显示当前女主角台词的表情图片
+P_3	剧情页	P_3_C_10	角色名字	显示女主角的名字
+P_3	剧情页	P_3_C_11	角色聊天气泡	显示女主角的台词内容
+P_3	剧情页	P_3_C_12	旁白台词/其他NPC	显示旁白和其他NPC的台词
+P_3	剧情页	P_3_C_13	反派台词容器	获取反派台词状态
+P_3	剧情页	P_3_C_14	反派表情图片	显示当前反派台词的表情图片
+P_3	剧情页	P_3_C_15	反派名字	显示反派的名字
+P_3	剧情页	P_3_C_16	反派聊天气泡	显示反派的台词内容
+P_3	剧情页	P_3_C_17	自动播放按钮组	默认关闭状态，显示icon图片P_3_E_14，单击进入剧本自动播放状态（显示icon图片P_3_E_15.png）并跳过玩家台词选项，直接播放剧本台词数据，再次单击进入二倍数自动播放（显示icon图片P_3_E_16.png），在此单击恢复关闭自动播放（显示icon图片P_3_E_14.png）。
+P_3	剧情页	P_3_C_18	章节进度容器	获取当前章节进度
+P_3	剧情页	P_3_C_19	当前章节名	显示当前剧本当前章节的章节名
+P_3	剧情页	P_3_C_20	章节进度	显示当前剧本当前章节的章节进度
+P_3	剧情页	P_3_C_21	玩家选项容器	获取玩家台词和玩家废话台词
+P_3	剧情页	P_3_C_22	玩家名字	显示玩家名字
+P_3	剧情页	P_3_C_23	玩家台词选项	显示玩家台词，点击显示到组件P_3_C_4
+P_3	剧情页	P_3_C_25	剧情图片	显示剧情分镜图片
+P_3	剧情页	P_3_C_26	分支按钮1	请求获取分支剧情1的（分镜编号及其映射的所有玩家、女主角、反派、旁白台词，分镜背景音乐及音效，玩家、女主角、反派的表情图片），播放相关剧情
+P_3	剧情页	P_3_C_27	分支按钮2	请求获取分支剧情2的（分镜编号及其映射的所有玩家、女主角、反派、旁白台词，分镜背景音乐及音效，玩家、女主角、反派的表情图片），播放相关剧情
+P_3	剧情页	P_3_C_28	分支按钮3	请求获取分支剧情3的（分镜编号及其映射的所有玩家、女主角、反派、旁白台词，分镜背景音乐及音效，玩家、女主角、反派的表情图片），播放相关剧情
+P_3	剧情页	P_3_C_29	分支按钮4	请求获取分支剧情4的（分镜编号及其映射的所有玩家、女主角、反派、旁白台词，分镜背景音乐及音效，玩家、女主角、反派的表情图片），播放相关剧情
+
+story_data.json：
+{
+  "chapters": [
+    {
+      "id": "A01",
+      "title": "第一章. 夜王归来复仇序曲",
+      "componentId": "P_3_C_19",
+      "backgroundMusic": "static/A02_Music/A01.mp3"
+    },
+    {
+      "id": "A02",
+      "title": "第二章. 罪恶都市的猎物们",
+      "componentId": "P_3_C_19",
+      "backgroundMusic": "static/A02_Music/A02.mp3"
+    },
+......
+      "id": "A080101",
+      "title": "支线-第一章.  杰作完成后的冷漠转身",
+      "componentId": "P_3_C_19",
+      "backgroundMusic": "static/A02_Music/A080101.mp3"
+    },
+    {
+      "id": "A080102",
+      "title": "支线-第二章.  绝望哀求与无声的回答",
+      "componentId": "P_3_C_19",
+      "backgroundMusic": "static/A02_Music/A080102.mp3"
+    },
+    {
+      "id": "A080103",
+      "title": "支线-第三章.  血腥废墟中的孤独弃子",
+      "componentId": "P_3_C_19",
+      "backgroundMusic": "static/A02_Music/A080103.mp3"
+    },
+    {
+......
+  ],
+  "story": {
+    "A0800000607": {
+      "lineId": "A0800000607",
+      "type": "option",
+      "questionComponent": "P_3_C_31",
+      "text": "如何处置莉莉丝？",
+      "options": [
+        {
+          "lineId": "A0800000607",
+          "componentId": "/",
+          "jumpsTo": "/",
+          "text": "如何处置莉莉丝？"
+        },
+        {
+          "lineId": "A0800000608",
+          "componentId": "P_3_C_26",
+          "jumpsTo": "A0801010100",
+          "text": "1. 仅利用后抛弃"
+        },
+        {
+          "lineId": "A0800000609",
+          "componentId": "P_3_C_27",
+          "jumpsTo": "A0802010100",
+          "text": "2. 强行完全占有"
+        },
+        {
+          "lineId": "A0800000610",
+          "componentId": "P_3_C_28",
+          "jumpsTo": "A0803010100",
+          "text": "3. （扭曲的）真爱征服"
+        },
+        {
+          "lineId": "A0800000611",
+          "componentId": "P_3_C_29",
+          "jumpsTo": "A0900000100",
+          "text": "4. 纳入麾下，继续观察"
+        }
+      ]
+    },
+    "A0800000608": {
+      "lineId": "A0800000608",
+      "type": "option",
+      "questionComponent": "/",
+      "text": "1. 仅利用后抛弃",
+      "options": []
+    },
+    "A0800000609": {
+      "lineId": "A0800000609",
+      "type": "option",
+      "questionComponent": "/",
+      "text": "2. 强行完全占有",
+      "options": []
+    },
+    "A0800000610": {
+      "lineId": "A0800000610",
+      "type": "option",
+      "questionComponent": "/",
+      "text": "3. （扭曲的）真爱征服",
+      "options": []
+    },
+    "A0800000611": {
+      "lineId": "A0800000611",
+      "type": "option",
+      "questionComponent": "/",
+      "text": "4. 纳入麾下，继续观察",
+      "options": []
+    },
+    "A1400000607": {
+      "lineId": "A1400000607",
+      "type": "option",
+      "questionComponent": "P_3_C_31",
+      "text": "如何处置克莱尔？",
+      "options": [
+        {
+          "lineId": "A1400000607",
+          "componentId": "/",
+          "jumpsTo": "/",
+          "text": "如何处置克莱尔？"
+        },
+        {
+          "lineId": "A1400000608",
+          "componentId": "P_3_C_26",
+          "jumpsTo": "A1401010100",
+          "text": "1. 仅利用后抛弃"
+        },
+        {
+          "lineId": "A1400000609",
+          "componentId": "P_3_C_27",
+          "jumpsTo": "A1402010100",
+          "text": "2. 强行完全占有"
+        },
+        {
+          "lineId": "A1400000610",
+          "componentId": "P_3_C_28",
+          "jumpsTo": "A1403010100",
+          "text": "3. （扭曲的）真爱征服"
+        },
+        {
+          "lineId": "A1400000611",
+          "componentId": "P_3_C_29",
+          "jumpsTo": "A1500000100",
+          "text": "4. 培养为忠诚部下"
+        }
+      ]
+    },
+    "A1400000608": {
+      "lineId": "A1400000608",
+      "type": "option",
+      "questionComponent": "/",
+      "text": "1. 仅利用后抛弃",
+      "options": []
+    },
+    "A1400000609": {
+      "lineId": "A1400000609",
+      "type": "option",
+      "questionComponent": "/",
+      "text": "2. 强行完全占有",
+      "options": []
+    },
+    "A1400000610": {
+      "lineId": "A1400000610",
+      "type": "option",
+      "questionComponent": "/",
+      "text": "3. （扭曲的）真爱征服",
+      "options": []
+    },
+    "A1400000611": {
+      "lineId": "A1400000611",
+      "type": "option",
+      "questionComponent": "/",
+      "text": "4. 培养为忠诚部下",
+      "options": []
+    },
+    "A2000000607": {
+      "lineId": "A2000000607",
+      "type": "option",
+      "questionComponent": "P_3_C_31",
+      "text": "如何处置塞勒涅？",
+      "options": [
+        {
+          "lineId": "A2000000607",
+          "componentId": "/",
+          "jumpsTo": "/",
+          "text": "如何处置塞勒涅？"
+        },
+        {
+          "lineId": "A2000000608",
+          "componentId": "P_3_C_26",
+          "jumpsTo": "A2001010100",
+          "text": "1. 仅利用后抛弃"
+        },
+        {
+          "lineId": "A2000000609",
+          "componentId": "P_3_C_27",
+          "jumpsTo": "A2002010100",
+          "text": "2. 强行完全占有"
+        },
+        {
+          "lineId": "A2000000610",
+          "componentId": "P_3_C_28",
+          "jumpsTo": "A2003010100",
+          "text": "3. （扭曲的）真爱征服"
+        },
+        {
+          "lineId": "A2000000611",
+          "componentId": "P_3_C_29",
+          "jumpsTo": "A2100000100",
+          "text": "4. 赋予自由，引为臂助"
+        }
+      ]
+    },
+    "A2000000608": {
+      "lineId": "A2000000608",
+      "type": "option",
+      "questionComponent": "/",
+      "text": "1. 仅利用后抛弃",
+      "options": []
+    },
+    "A2000000609": {
+      "lineId": "A2000000609",
+      "type": "option",
+      "questionComponent": "/",
+      "text": "2. 强行完全占有",
+      "options": []
+    },
+    "A2000000610": {
+      "lineId": "A2000000610",
+      "type": "option",
+      "questionComponent": "/",
+      "text": "3. （扭曲的）真爱征服",
+      "options": []
+    },
+    "A2000000611": {
+      "lineId": "A2000000611",
+      "type": "option",
+      "questionComponent": "/",
+      "text": "4. 赋予自由，引为臂助",
+      "options": []
+    },
+......
+   "A0100000101": {
+      "lineId": "A0100000101",
+      "shotId": "A0100000100",
+      "type": "dialogue",
+      "characterId": "/",
+      "text": "蛰伏多年，夜王归来。",
+      "shotImage": "static/A04_Story_images/A0100000100.png",
+      "shotSound": "static/A03_Sound/A0100000100.mp3",
+      "emotionImage": null,
+      "emotionSound": null,
+      "next": "A0100000102"
+    },
+    "A0100000102": {
+      "lineId": "A0100000102",
+      "shotId": "A0100000100",
+      "type": "dialogue",
+      "characterId": "/",
+      "text": "夜烬城，罪恶的心脏。",
+      "shotImage": "static/A04_Story_images/A0100000100.png",
+      "shotSound": "static/A03_Sound/A0100000100.mp3",
+      "emotionImage": null,
+      "emotionSound": null,
+      "next": "A0100000103"
+    },
+    "A0100000103": {
+      "lineId": "A0100000103",
+      "shotId": "A0100000100",
+      "type": "dialogue",
+      "characterId": "/",
+      "text": "霓虹之下，暗流涌动。",
+      "shotImage": "static/A04_Story_images/A0100000100.png",
+      "shotSound": "static/A03_Sound/A0100000100.mp3",
+      "emotionImage": null,
+      "emotionSound": null,
+      "next": "A0100000104"
+    },
+    "A0100000104": {
+      "lineId": "A0100000104",
+      "shotId": "A0100000100",
+      "type": "dialogue",
+      "characterId": "/",
+      "text": "他眼中复仇火焰燃烧。",
+      "shotImage": "static/A04_Story_images/A0100000100.png",
+      "shotSound": "static/A03_Sound/A0100000100.mp3",
+      "emotionImage": null,
+      "emotionSound": null,
+      "next": "A0100000105"
+    },
+    "A0100000105": {
+      "lineId": "A0100000105",
+      "shotId": "A0100000100",
+      "type": "dialogue",
+      "characterId": "/",
+      "text": "失去的，将悉数夺回。",
+      "shotImage": "static/A04_Story_images/A0100000100.png",
+      "shotSound": "static/A03_Sound/A0100000100.mp3",
+      "emotionImage": null,
+      "emotionSound": null,
+      "next": "A0100000106"
+    },
+    "A0100000106": {
+      "lineId": "A0100000106",
+      "shotId": "A0100000100",
+      "type": "dialogue",
+      "characterId": "/",
+      "text": "君临之路，由此开始。",
+      "shotImage": "static/A04_Story_images/A0100000100.png",
+      "shotSound": "static/A03_Sound/A0100000100.mp3",
+      "emotionImage": null,
+      "emotionSound": null,
+      "next": "A0100000201"
+    },
+    "A0100000201": {
+      "lineId": "A0100000201",
+      "shotId": "A0100000200",
+      "type": "dialogue",
+      "characterId": "R01",
+      "text": "夜烬城，我回来了。",
+      "shotImage": "static/A04_Story_images/A0100000200.png",
+      "shotSound": "static/A03_Sound/A0100000200.mp3",
+      "emotionImage": "static/A05_Emoji_images/R01/R01_EM51.png",
+      "emotionSound": "static/A07_Emoji_sounds/R01/R01_ES51.mp3",
+      "next": "A0100000202"
+    },
+......
+    "A2800000606": {
+      "lineId": "A2800000606",
+      "shotId": "A2800000600",
+      "type": "dialogue",
+      "characterId": "/",
+      "text": "夜王的传说，永垂不朽。",
+      "shotImage": "static/A04_Story_images/A2800000600.png",
+      "shotSound": "static/A03_Sound/A2800000600.mp3",
+      "emotionImage": null,
+      "emotionSound": null,
+      "next": null
+    }
+  }
+}
+
+
+那我想在U8_config里面配置新的json，里面涵盖这些信息：
+1.4个反派和4个女主角的图片路径。
+2.进入大幕的章节名称：
+篡夺者的末路悲歌，拯救莉莉丝
+伪善议员的末日，拯救克莱尔
+疯狂博士的绝唱，拯救伊莱亚斯
+情报魅影的破灭，拯救艾拉

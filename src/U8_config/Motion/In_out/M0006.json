@@ -1,0 +1,33 @@
+{
+  "name": "Transformation",
+  "id": "transformation",
+  "containerStyle": {},
+  "elements": [
+    {
+      "selector": "main",
+      "style": {
+        "width": "60px",
+        "height": "60px",
+        "background": "#fff",
+        "borderRadius": "50%"
+      },
+      "animation": {
+        "name": "transform",
+        "duration": "1s",
+        "timingFunction": "ease-in-out",
+        "iterationCount": "infinite",
+        "direction": "alternate"
+      },
+      "keyframes": {
+        "0%": {
+          "width": "60px",
+          "borderRadius": "50%"
+        },
+        "100%": {
+          "width": "150px",
+          "borderRadius": "4px"
+        }
+      }
+    }
+  ]
+}

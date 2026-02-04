@@ -1,0 +1,1 @@
+<template>  <div id="P_21_E_7" class="game-element"></div></template><script lang="ts" setup>// No script logic needed for this UI component.</script><style scoped>/* P_21_E_7: 渐变矩形底 */#P_21_E_7 {  left: 0px;  top: 626px;  width: 440px;  height: 330px;  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 100%);  z-index: 5;}</style>

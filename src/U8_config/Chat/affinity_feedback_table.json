@@ -1,0 +1,76 @@
+{
+  "R02": [
+    {
+      "affinity_range": "0-15",
+      "K": 0,
+      "AI_Model_Response": "0.25",
+      "SaoHua_Response": "0",
+      "FeiHua_Response": "(1-0.1*K)*X",
+      "Personality_Affinity_Passive_Reply": "(1+0.1*K)*B",
+      "Interaction_Action": "M*(1+0.2*K)",
+      "Send_Picture": "0",
+      "Active_Chat": "(1+0.1*K)*Z",
+      "Send_Emoji": "E*(1+0.2*K)"
+    },
+    {
+      "affinity_range": "16-30",
+      "K": 1,
+      "AI_Model_Response": "0.30",
+      "SaoHua_Response": "0",
+      "FeiHua_Response": "(1-0.1*K)*X",
+      "Personality_Affinity_Passive_Reply": "(1+0.1*K)*B",
+      "Interaction_Action": "M*(1+0.2*K)",
+      "Send_Picture": "0",
+      "Active_Chat": "(1+0.1*K)*Z",
+      "Send_Emoji": "E*(1+0.2*K)"
+    },
+    {
+      "affinity_range": "31-50",
+      "K": 2,
+      "AI_Model_Response": "0.35",
+      "SaoHua_Response": "0",
+      "FeiHua_Response": "(1-0.1*K)*X",
+      "Personality_Affinity_Passive_Reply": "(1+0.1*K)*B",
+      "Interaction_Action": "M*(1+0.2*K)",
+      "Send_Picture": "0",
+      "Active_Chat": "(1+0.1*K)*Z",
+      "Send_Emoji": "E*(1+0.2*K)"
+    },
+    {
+      "affinity_range": "51-75",
+      "K": 3,
+      "AI_Model_Response": "0.40",
+      "SaoHua_Response": "S*(1+0.2*K)",
+      "FeiHua_Response": "(1-0.1*K)*X",
+      "Personality_Affinity_Passive_Reply": "(1+0.1*K)*B",
+      "Interaction_Action": "M*(1+0.2*K)",
+      "Send_Picture": "Y*(1+0.2*K)",
+      "Active_Chat": "(1+0.1*K)*Z",
+      "Send_Emoji": "0"
+    },
+    {
+      "affinity_range": "76-85",
+      "K": 4,
+      "AI_Model_Response": "0.45",
+      "SaoHua_Response": "S*(1+0.2*K)",
+      "FeiHua_Response": "(1-0.1*K)*X",
+      "Personality_Affinity_Passive_Reply": "(1+0.1*K)*B",
+      "Interaction_Action": "M*(1+0.2*K)",
+      "Send_Picture": "Y*(1+0.2*K)",
+      "Active_Chat": "(1+0.1*K)*Z",
+      "Send_Emoji": "0"
+    },
+    {
+      "affinity_range": "86-100",
+      "K": 5,
+      "AI_Model_Response": "0.50",
+      "SaoHua_Response": "S*(1+0.2*K)",
+      "FeiHua_Response": "(1-0.1*K)*X",
+      "Personality_Affinity_Passive_Reply": "(1+0.1*K)*B",
+      "Interaction_Action": "M*(1+0.2*K)",
+      "Send_Picture": "Y*(1+0.2*K)",
+      "Active_Chat": "(1+0.1*K)*Z",
+      "Send_Emoji": "0"
+    }
+  ]
+}

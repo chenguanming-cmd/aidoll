@@ -1,0 +1,45 @@
+{
+  "name": "Dolly & Zoom",
+  "id": "dollyZoom",
+  "containerStyle": {
+    "width": "65px",
+    "height": "65px",
+    "background": "transparent",
+    "overflow": "hidden",
+    "borderRadius": "4px",
+    "position": "relative"
+  },
+  "elements": [
+    {
+      "selector": "gridContainer",
+      "style": {
+        "width": "150px",
+        "height": "150px",
+        "background": "transparent",
+        "overflow": "hidden",
+        "position": "absolute",
+        "top": "50%",
+        "left": "50%",
+        "transform": "scale(1) translate(-50%, -50%)",
+        "transformOrigin": "118% 103%"
+      },
+      "animation": {
+        "name": "zoom",
+        "duration": "2s",
+        "timingFunction": "ease-in-out",
+        "iterationCount": "infinite",
+        "direction": "alternate"
+      },
+      "keyframes": {
+        "0%": {
+            "transformOrigin": "118% 103%",
+            "transform": "scale(1) translate(-50%, -50%)"
+        },
+        "100%": {
+          "transformOrigin": "center center",
+          "transform": "scale(0.412) translate(-120%, -122%)"
+        }
+      }
+    }
+  ]
+}

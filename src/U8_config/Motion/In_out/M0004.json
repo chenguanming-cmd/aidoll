@@ -1,0 +1,40 @@
+{
+  "name": "Parallax",
+  "id": "parallax",
+  "containerStyle": {
+    "width": "160px",
+    "height": "90px",
+    "background": "#EAEAEA",
+    "display": "flex",
+    "justifyContent": "center",
+    "alignItems": "center",
+    "borderRadius": "4px"
+  },
+  "elements": [
+    {
+      "selector": "foreground",
+      "style": {
+        "width": "120px",
+        "height": "90px",
+        "background": "#fff",
+        "borderRadius": "4px",
+        "display": "block"
+      },
+      "animation": {
+        "name": "parallax",
+        "duration": "1s",
+        "timingFunction": "ease-in-out",
+        "iterationCount": "infinite",
+        "direction": "alternate"
+      },
+      "keyframes": {
+        "0%": {
+          "transform": "translateY(-20px)"
+        },
+        "100%": {
+          "transform": "translateY(20px)"
+        }
+      }
+    }
+  ]
+}

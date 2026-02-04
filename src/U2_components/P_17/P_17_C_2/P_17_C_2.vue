@@ -1,0 +1,1 @@
+<template>  <div :style="componentStyle">    <slot></slot>  </div></template><script lang="ts" setup>import { IProps } from './P_17_C_2_inside_Obj';import { useControl } from './P_17_C_2_control';import { useComponentStyles } from './P_17_C_2_inside_UI';const props = defineProps<IProps>();useControl(props);const { componentStyle } = useComponentStyles(props);</script>

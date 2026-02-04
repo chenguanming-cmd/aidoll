@@ -1,0 +1,1 @@
+<template>  <div :style="elementStyle">    <img :src="imageSrc" alt="页面底图" style="width: 100%; height: 100%; object-fit: cover;" />  </div></template><script lang="ts" setup>import { IProps } from './P_16_C_9_inside_Obj';import { useControl } from './P_16_C_9_control';const props = defineProps<IProps>();const { elementStyle, imageSrc } = useControl(props);</script>

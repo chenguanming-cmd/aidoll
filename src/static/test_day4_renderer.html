@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 4 Verification - Auth Renderer Test</title>
+    <style>
+        body {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #569cd6;
+            border-bottom: 2px solid #569cd6;
+            padding-bottom: 10px;
+        }
+
+        .info-box {
+            background: #2d2d2d;
+            border-left: 4px solid #4ec9b0;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .form-group {
+            margin: 15px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #4ec9b0;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            background: #2d2d2d;
+            border: 1px solid #569cd6;
+            color: #d4d4d4;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+
+        button {
+            background: #0e639c;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin: 10px 5px;
+        }
+
+        button:hover {
+            background: #1177bb;
+        }
+
+        button.danger {
+            background: #c5432f;
+        }
+
+        button.danger:hover {
+            background: #d64435;
+        }
+
+        #console-output {
+            background: #000;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+            max-height: 600px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🧪 Day 4 Verification: Auth Renderer Test</h1>
+
+        <div class="info-box">
+            <h2>📋 测试说明</h2>
+            <p>本测试验证完整的 EventBus → Serializer → WASM → Renderer → UI 流程：</p>
+            <ul>
+                <li>✅ 登录开始 → 显示 Loading Spinner</li>
+                <li>✅ 登录成功 → 隐藏 Loading → 显示成功提示 → 模拟路由跳转</li>
+                <li>✅ 登录失败 → 隐藏 Loading → 显示错误提示</li>
+                <li>✅ 自定义 UI 回调函数</li>
+            </ul>
+        </div>
+
+        <div class="form-group">
+            <label for="uid">用户 ID (UID):</label>
+            <input type="number" id="uid" value="12345" placeholder="Enter user ID">
+        </div>
+
+        <div class="form-group">
+            <label for="token">Token (最少 10 个字符):</label>
+            <input type="text" id="token" value="valid-token-123456" placeholder="Enter token (min 10 chars)">
+        </div>
+
+        <div>
+            <button onclick="testLogin()">🔑 测试登录（默认 UI）</button>
+            <button onclick="testLoginCustomUI()">🎨 测试登录（自定义 UI）</button>
+            <button onclick="testInvalidToken()" class="danger">❌ 测试无效 Token</button>
+            <button onclick="clearConsole()">🗑️ 清空日志</button>
+        </div>
+
+        <h2>📊 测试输出：</h2>
+        <div id="console-output"></div>
+    </div>
+
+    <script type="module">
+        const outputDiv = document.getElementById('console-output');
+
+        // 拦截 console 输出
+        const originalLog = console.log;
+        const originalWarn = console.warn;
+        const originalError = console.error;
+
+        function addLogLine(message, type = 'info') {
+            const line = document.createElement('div');
+            line.className = `log-line log-${type}`;
+            line.textContent = message;
+            outputDiv.appendChild(line);
+            outputDiv.scrollTop = outputDiv.scrollHeight;
+        }
+
+        console.log = function (...args) {
+            originalLog.apply(console, args);
+            addLogLine(args.join(' '), 'info');
+        };
+
+        console.warn = function (...args) {
+            originalWarn.apply(console, args);
+            addLogLine('⚠️ ' + args.join(' '), 'warn');
+        };
+
+        console.error = function (...args) {
+            originalError.apply(console, args);
+            addLogLine('❌ ' + args.join(' '), 'error');
+        };
+
+        // 导入模块
+        import { AuthSerializer } from '../U9_domain/login/dc/AuthSerializer.ts';
+        import { AuthRenderer } from '../U9_domain/login/dc/AuthRenderer.ts';
+        import { eventBus } from '../U11_event/EventBus.ts';
+        import { GlobalEventType } from '../U11_event/EventTypes.ts';
+
+        // 初始化（默认 UI）
+        let isInitialized = false;
+
+        async function initializeDefault() {
+            if (isInitialized) return;
+
+            console.log('🚀 Initializing with default UI...');
+
+            // 初始化 Serializer
+            await AuthSerializer.init();
+
+            // 初始化 Renderer（使用默认 UI）
+            AuthRenderer.init({});
+
+            isInitialized = true;
+            console.log('✅ Initialization complete\n');
+        }
+
+        // 初始化（自定义 UI）
+        async function initializeCustom() {
+            console.log('🚀 Initializing with custom UI callbacks...');
+
+            // 初始化 Serializer
+            await AuthSerializer.init();
+
+            // 初始化 Renderer（自定义回调）
+            AuthRenderer.init({
+                onLoggingStart: () => {
+                    console.log('🎨 [Custom UI] Showing custom loading animation...');
+                },
+                onLoginSuccess: (data) => {
+                    console.log(`🎨 [Custom UI] Welcome, User ${data.uid}! Session: ${data.sessionId}`);
+                    console.log('🎨 [Custom UI] Navigating to dashboard...');
+                },
+                onLoginFailed: (data) => {
+                    console.log(`🎨 [Custom UI] Login failed: ${data.reason} (Code: ${data.errorCode})`);
+                    console.log('🎨 [Custom UI] Please try again.');
+                },
+            });
+
+            console.log('✅ Custom UI initialization complete\n');
+        }
+
+        // 测试登录（默认 UI）
+        window.testLogin = async function () {
+            await initializeDefault();
+
+            const uid = parseInt(document.getElementById('uid').value);
+            const token = document.getElementById('token').value;
+
+            console.log(`\n=== Testing Login (Default UI) ===`);
+            console.log(`UID: ${uid}, Token: "${token}"`);
+
+            eventBus.publish(GlobalEventType.LOGIN_REQUESTED, { uid, token });
+        };
+
+        // 测试登录（自定义 UI）
+        window.testLoginCustomUI = async function () {
+            await initializeCustom();
+
+            const uid = parseInt(document.getElementById('uid').value);
+            const token = document.getElementById('token').value;
+
+            console.log(`\n=== Testing Login (Custom UI) ===`);
+            console.log(`UID: ${uid}, Token: "${token}"`);
+
+            eventBus.publish(GlobalEventType.LOGIN_REQUESTED, { uid, token });
+        };
+
+        // 测试无效 Token
+        window.testInvalidToken = async function () {
+            await initializeDefault();
+
+            const uid = parseInt(document.getElementById('uid').value);
+            const invalidToken = 'short';
+
+            console.log(`\n=== Testing Invalid Token ===`);
+            console.log(`UID: ${uid}, Token: "${invalidToken}" (too short)`);
+
+            eventBus.publish(GlobalEventType.LOGIN_REQUESTED, { uid, token: invalidToken });
+        };
+
+        window.clearConsole = function () {
+            outputDiv.innerHTML = '';
+            console.log('Console cleared.');
+        };
+
+        // 页面加载完成
+        window.addEventListener('load', () => {
+            console.log('📄 Day 4 Auth Renderer Test Page loaded.');
+            console.log('Click "测试登录（默认 UI）" to test with default UI.');
+            console.log('Click "测试登录（自定义 UI）" to test with custom callbacks.\n');
+        });
+    </script>
+</body>
+
+</html>

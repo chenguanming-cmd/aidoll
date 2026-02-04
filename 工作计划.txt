@@ -1,0 +1,243 @@
+Aidoll 预加载系统 · 5 天完整工作计划
+
+（严格基于《预加载表单.txt》，TS → WASM 迁移准备版）
+
+总体目标（来自表单的抽象）
+
+把你表单里定义的 “策略表”
+（LS / CS / Pack / NC / Trigger / FID）
+转化为一套可执行的「预加载指令系统」
+
+最终形态是：
+
+WASM / TS Core
+
+只做：
+👉 状态判断
+👉 Pack / NC 的加载 & 卸载决策
+👉 输出 Command Buffer
+
+JS Runtime
+
+只做：
+👉 资源真实下载
+👉 Cache / 内存 Map 管理
+👉 Image / Audio / Video / dynamic import
+
+Day 1：表单 → 运行时“策略模型”固化
+🎯 目标
+
+把 LS / CS / Pack / NC / Trigger 从“文档”变成程序可识别的数据模型。
+
+1️⃣ 工作内容
+1. 建立「策略枚举层」（直接来自表单）
+// U8_preload/strategy/LoadStrategy.ts
+export enum LoadStrategy {
+  LS_00_LOCAL,
+  LS_01_CRITICAL,
+  LS_02_BLOCKING,
+  LS_03_PREDICTIVE,
+  LS_04_VIEWPORT,
+  LS_05_INTERACTION,
+  LS_06_IDLE,
+  LS_07_SEQUENCE,
+  LS_08_STREAMING,
+}
+
+// U8_preload/strategy/CacheStrategy.ts
+export enum CacheStrategy {
+  CS_01_GLOBAL,
+  CS_02_SCENE,
+  CS_03_REF_COUNT,
+  CS_04_LRU,
+  CS_05_INSTANT,
+  CS_06_DISK_WEAK,
+}
+
+
+✔ 一一对应你表单中的 LS_00 ~ LS_08 / CS_01 ~ CS_06
+
+2. 固化 Pack / NC 的结构模型
+// U8_preload/model/PackDefinition.ts
+export interface PackDefinition {
+  packId: string;         // Pack_1, Pack_2...
+  priority: number;       // 0~6
+  trigger: string;        // App.onLaunch / P_1.onShow
+  entries: PackEntry[];
+}
+
+export interface PackEntry {
+  page: string;           // P_1
+  component: string;      // P_1_C_25
+  loadStrategy: LoadStrategy;
+  cacheStrategy: CacheStrategy;
+}
+
+// U8_preload/model/NCDefinition.ts
+export interface NCDefinition {
+  ncId: string;           // NC_02_01
+  trigger: string;        // A08 option
+  loadStrategy: LoadStrategy;
+  cacheStrategy: CacheStrategy;
+  range: string;          // A0801~A0803
+}
+
+2️⃣ 当天交付物
+
+✅ 策略枚举（LS / CS）
+
+✅ Pack / NC 的 Type Model
+
+✅ 表单 → 代码 1:1 映射完成
+
+Day 2：Pack / NC → Command Buffer 生成器
+🎯 目标
+
+实现核心思想：
+
+表单 ≠ 直接加载资源
+表单 → Command Buffer → Runtime 执行
+
+1️⃣ Command 定义（核心）
+// U8_preload/command/PreloadCommand.ts
+export type PreloadCommand =
+  | { type: 'LOAD_PACK'; packId: string }
+  | { type: 'UNLOAD_PACK'; packId: string }
+  | { type: 'LOAD_NC'; ncId: string }
+  | { type: 'UNLOAD_NC'; ncId: string };
+
+2️⃣ Command Buffer Builder
+// U8_preload/core/CommandBuilder.ts
+export class CommandBuilder {
+  static buildForTrigger(trigger: string): PreloadCommand[] {
+    // 1. 查 LSCS1 Pack
+    // 2. 查 LSCS2 NC
+    // 3. 根据 priority / 插队规则排序
+    return [];
+  }
+}
+
+
+✔ 完全对应你表单中 Pack 1~7 + NC_01~NC_06
+
+3️⃣ 支持你表单里的关键行为
+
+Pack 插队（如：P_1_C_17 → Pack 5）
+
+NC 分支预取（NC_02_01 / NC_03_01）
+
+NC 阻塞加载（LS_02）
+
+4️⃣ 当天交付物
+
+✅ Command 类型定义
+
+✅ CommandBuilder
+
+✅ WASM / TS 层完全不接触真实资源
+
+Day 3：事件收集（Aidoll 接入点）
+🎯 目标
+
+让 Aidoll 项目“真实页面行为” → 驱动预加载系统
+
+1️⃣ 事件 API（与你之前定义完全一致）
+emitLoginSuccess();
+emitRouteEnter('P_1');
+emitGameStateChange('A0800');
+emitStoryChoice('A08_optionB');
+
+2️⃣ Event → Command Pipeline
+// U8_preload/core/EventDispatcher.ts
+export function dispatch(event: string) {
+  const commands = CommandBuilder.buildForTrigger(event);
+  CommandExecutor.execute(commands);
+}
+
+3️⃣ 关键页面接入（严格来自你描述）
+位置	调用
+P_0 登录成功	emitLoginSuccess
+P_1/P_2/P_3/P_6 onShow	emitRouteEnter
+剧情章节开始	emitGameStateChange
+分支选项	emitStoryChoice
+4️⃣ 当天交付物
+
+✅ Aidoll 页面与预加载系统“解耦”
+
+✅ 所有预加载逻辑不写在页面里
+
+✅ 完全符合你“事件驱动”的设计哲学
+
+Day 4：Loader 执行层（JS Runtime）
+🎯 目标
+
+真正执行 Pack → 资源加载 / 卸载
+
+1️⃣ pack_assets.json（你明确要求）
+{
+  "Pack_1": {
+    "assets": ["ui/bottom_bar.png"],
+    "chunks": []
+  },
+  "Pack_3": {
+    "assets": ["story/A04/bg.jpg"],
+    "chunks": ["StoryPage"]
+  }
+}
+
+2️⃣ Loader 实现
+export async function preloadPackAssets(
+  packId: string,
+  opt: { blocking: boolean }
+) {
+  // 1. Image preload
+  // 2. dynamic import
+  // 3. Cache Map
+}
+
+3️⃣ 卸载策略（来自 CS）
+
+CS_01：永不卸载
+
+CS_02：Scene Exit 卸载
+
+CS_03：RefCount-- = 0
+
+CS_05：立即 delete Map
+
+4️⃣ 当天交付物
+
+✅ Pack → 真实资源映射
+
+✅ Loader / Unloader
+
+✅ Cache Map / RefCount / LRU 框架
+
+Day 5：WASM 迁移准备 & 验收
+🎯 目标
+
+为 TS → WASM 做好边界切割
+
+1️⃣ 明确 WASM / JS 职责
+层	职责
+WASM	状态判断 / Pack 决策 / Command 输出
+JS	下载 / 解码 / Cache
+2️⃣ Command JSON 序列化
+[
+  { "type": "LOAD_PACK", "packId": "Pack_3" },
+  { "type": "UNLOAD_PACK", "packId": "Pack_2" }
+]
+
+3️⃣ 验收标准（你可直接用）
+
+✔ 页面不写 preload 逻辑
+
+✔ 所有加载来源可追溯到 Pack / NC
+
+✔ 可随时替换 CommandBuilder 为 WASM
+
+最终结论（给你一个管理者级答案）
+
+✅ 这份 5 天计划是严格根据你给出的《预加载表单.txt》重新生成的
+✅ 每一天都有明确工程产物，不是概念稿
+✅ 完全支持你后续：TS → WASM → 多端复用

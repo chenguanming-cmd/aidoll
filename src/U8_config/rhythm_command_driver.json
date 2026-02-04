@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "domain": "RHYTHM",
+  "sessionDefault": "sess_m04",
+  "commands": {
+    "M04_INIT": { "handler": "m04_init" },
+    "M04_START": { "handler": "m04_start" },
+    "M04_HIT": { "handler": "m04_hit" }
+  }
+}

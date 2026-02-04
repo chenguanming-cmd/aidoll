@@ -1,0 +1,644 @@
+client.ts:19 [vite] connecting...
+client.ts:175 [vite] connected.
+App.vue:75 [App] Initializing system with DPI: 1
+SysCommands.ts:16 [SysCommands] Initializing app with DPI: 1
+AuthWasmAdapter.ts:66 [AuthWasmAdapter] Loading auth_engine.wasm...
+FactStore.ts:52 [FactStore] Event appended to BE_SAGADAT: reddot-1768985188100
+FactStore.ts:73 [Kafka Producer] Publishing FACT event: {header: {…}, payload: {…}}
+App.vue:10 App 已启动
+App.vue:88 App 已显示
+AuthWasmAdapter.ts:91 [AuthWasmAdapter] WASM Exports: (23) ['initApp', 'dc_auth_login', 'dc_auth_logout', 'get_app_state', 'get_app_error', 'get_session_uid', 'reset_fsm', 'AppState.None', 'AppState.S_Init', 'AppState.S_Logging', 'AppState.S_Ready', 'AuthErrorCode.None', 'AuthErrorCode.TokenTooShort', 'AuthErrorCode.TokenInvalid', 'AuthErrorCode.SessionWriteFail', 'AuthErrorCode.Unknown', '__new', '__pin', '__unpin', '__collect', '__rtti_base', 'memory', '__start']
+AuthWasmAdapter.ts:96 [AuthWasmAdapter] WASM runtime started
+AuthWasmAdapter.ts:99 [AuthWasmAdapter] Auth WASM module initialized
+AuthWasmAdapter.ts:183 [AuthWasmAdapter] Calling initApp with DPI: 1
+AuthWasmAdapter.ts:81 [WASM] [WASM AuthFSM] None -> S_Init (DPI: 1.0)
+App.vue:61 [Preload] 注册完成（网络文本） packs=7 ncs=0
+:5173/#/U1_pages/P_Observer:1 Unchecked runtime.lastError: can not use with devtools
+client.ts:19 [vite] connecting...
+client.ts:175 [vite] connected.
+App.vue:75 [App] Initializing system with DPI: 1
+SysCommands.ts:16 [SysCommands] Initializing app with DPI: 1
+AuthWasmAdapter.ts:66 [AuthWasmAdapter] Loading auth_engine.wasm...
+FactStore.ts:52 [FactStore] Event appended to BE_SAGADAT: reddot-1768985188687
+FactStore.ts:73 [Kafka Producer] Publishing FACT event: {header: {…}, payload: {…}}
+App.vue:10 App 已启动
+App.vue:88 App 已显示
+AuthWasmAdapter.ts:91 [AuthWasmAdapter] WASM Exports: (23) ['initApp', 'dc_auth_login', 'dc_auth_logout', 'get_app_state', 'get_app_error', 'get_session_uid', 'reset_fsm', 'AppState.None', 'AppState.S_Init', 'AppState.S_Logging', 'AppState.S_Ready', 'AuthErrorCode.None', 'AuthErrorCode.TokenTooShort', 'AuthErrorCode.TokenInvalid', 'AuthErrorCode.SessionWriteFail', 'AuthErrorCode.Unknown', '__new', '__pin', '__unpin', '__collect', '__rtti_base', 'memory', '__start']
+AuthWasmAdapter.ts:96 [AuthWasmAdapter] WASM runtime started
+AuthWasmAdapter.ts:99 [AuthWasmAdapter] Auth WASM module initialized
+AuthWasmAdapter.ts:183 [AuthWasmAdapter] Calling initApp with DPI: 1
+AuthWasmAdapter.ts:81 [WASM] [WASM AuthFSM] None -> S_Init (DPI: 1.0)
+App.vue:61 [Preload] 注册完成（网络文本） packs=7 ncs=0
+:5173/#/U1_pages/P_3?embed=1:1 Unchecked runtime.lastError: can not use with devtools
+P_3_C_43_U9_domain.ts:47 [P_3_C_43_U9_domain] 配置加载完成。Events: 32
+P_3.vue:389 [P_3] 初始启动，无状态进入，默认为第一章，直接播放...
+7P_Observer.vue:553 [Vue warn]: Unhandled error during execution of scheduler flush. This is likely a Vue internals bug. Please open an issue at https://github.com/vuejs/core . 
+ at <Button>
+at <PObserver>
+at <AsyncComponentWrapper>
+at <PageBody>
+at <Page>
+at <Anonymous>
+at <KeepAlive>
+at <RouterView>
+at <Layout>
+at <App>
+warnHandler @ uni-h5.es.js:16399
+callWithErrorHandling @ vue.runtime.esm.js:1381
+warn$1 @ vue.runtime.esm.js:1207
+logError @ vue.runtime.esm.js:1438
+handleError @ vue.runtime.esm.js:1430
+callWithErrorHandling @ vue.runtime.esm.js:1383
+flushJobs @ vue.runtime.esm.js:1585
+Promise.then
+queueFlush @ vue.runtime.esm.js:1494
+queueJob @ vue.runtime.esm.js:1488
+（匿名） @ vue.runtime.esm.js:7447
+resetScheduling @ vue.runtime.esm.js:236
+triggerEffects @ vue.runtime.esm.js:280
+triggerRefValue @ vue.runtime.esm.js:1033
+set value @ vue.runtime.esm.js:1078
+（匿名） @ P_Observer.vue:553
+requestAnimationFrame
+（匿名） @ P_Observer.vue:546
+setTimeout
+handleMessage @ P_Observer.vue:544
+postMessage
+report @ TelemetryReporter.ts:185
+dc_reddot_sync @ RedDotInputDC.ts:94
+syncRedDotOnce @ S_99_7.ts:83
+wrappedAction @ pinia.mjs?v=2611fbff:1071
+store.<computed> @ pinia.mjs?v=2611fbff:768
+（匿名） @ S_99_7.ts:71
+loop @ scheduler.ts:43
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+显示另外 16 个框架
+收起
+P_Observer.vue:1498 [Vue warn]: Unhandled error during execution of scheduler flush. This is likely a Vue internals bug. Please open an issue at https://github.com/vuejs/core . 
+ at <Button>
+at <PObserver>
+at <AsyncComponentWrapper>
+at <PageBody>
+at <Page>
+at <Anonymous>
+at <KeepAlive>
+at <RouterView>
+at <Layout>
+at <App>
+warnHandler @ uni-h5.es.js:16399
+callWithErrorHandling @ vue.runtime.esm.js:1381
+warn$1 @ vue.runtime.esm.js:1207
+logError @ vue.runtime.esm.js:1438
+handleError @ vue.runtime.esm.js:1430
+callWithErrorHandling @ vue.runtime.esm.js:1383
+flushJobs @ vue.runtime.esm.js:1585
+Promise.then
+queueFlush @ vue.runtime.esm.js:1494
+queueJob @ vue.runtime.esm.js:1488
+（匿名） @ vue.runtime.esm.js:7447
+resetScheduling @ vue.runtime.esm.js:236
+triggerEffects @ vue.runtime.esm.js:280
+triggerRefValue @ vue.runtime.esm.js:1033
+set value @ vue.runtime.esm.js:1078
+showDebugOverlay @ P_Observer.vue:1498
+onTestButton @ P_Observer.vue:1651
+_createVNode.onClick._cache.<computed>._cache.<computed> @ P_Observer.vue:50
+patchedFn @ vue.runtime.esm.js:10229
+callWithErrorHandling @ vue.runtime.esm.js:1381
+callWithAsyncErrorHandling @ vue.runtime.esm.js:1388
+invoker @ vue.runtime.esm.js:10200
+显示另外 18 个框架
+收起
+P_Observer.vue:1279 [Vue warn]: Unhandled error during execution of scheduler flush. This is likely a Vue internals bug. Please open an issue at https://github.com/vuejs/core . 
+ at <Button>
+at <PObserver>
+at <AsyncComponentWrapper>
+at <PageBody>
+at <Page>
+at <Anonymous>
+at <KeepAlive>
+at <RouterView>
+at <Layout>
+at <App>
+warnHandler @ uni-h5.es.js:16399
+callWithErrorHandling @ vue.runtime.esm.js:1381
+warn$1 @ vue.runtime.esm.js:1207
+logError @ vue.runtime.esm.js:1438
+handleError @ vue.runtime.esm.js:1430
+callWithErrorHandling @ vue.runtime.esm.js:1383
+flushJobs @ vue.runtime.esm.js:1585
+Promise.then
+queueFlush @ vue.runtime.esm.js:1494
+queueJob @ vue.runtime.esm.js:1488
+（匿名） @ vue.runtime.esm.js:7447
+resetScheduling @ vue.runtime.esm.js:236
+triggerEffects @ vue.runtime.esm.js:280
+triggerRefValue @ vue.runtime.esm.js:1033
+set value @ vue.runtime.esm.js:1078
+ensureFlowTabRendered @ P_Observer.vue:1279
+（匿名） @ P_Observer.vue:1449
+await in （匿名）
+callWithErrorHandling @ vue.runtime.esm.js:1381
+callWithAsyncErrorHandling @ vue.runtime.esm.js:1388
+job @ vue.runtime.esm.js:3157
+callWithErrorHandling @ vue.runtime.esm.js:1381
+flushJobs @ vue.runtime.esm.js:1585
+Promise.then
+queueFlush @ vue.runtime.esm.js:1494
+queueJob @ vue.runtime.esm.js:1488
+（匿名） @ vue.runtime.esm.js:7447
+resetScheduling @ vue.runtime.esm.js:236
+triggerEffects @ vue.runtime.esm.js:280
+triggerRefValue @ vue.runtime.esm.js:1033
+set value @ vue.runtime.esm.js:1078
+showDebugOverlay @ P_Observer.vue:1498
+onTestButton @ P_Observer.vue:1651
+_createVNode.onClick._cache.<computed>._cache.<computed> @ P_Observer.vue:50
+patchedFn @ vue.runtime.esm.js:10229
+callWithErrorHandling @ vue.runtime.esm.js:1381
+callWithAsyncErrorHandling @ vue.runtime.esm.js:1388
+invoker @ vue.runtime.esm.js:10200
+显示另外 30 个框架
+收起
+P_Observer.vue:1430 [Vue warn]: Unhandled error during execution of scheduler flush. This is likely a Vue internals bug. Please open an issue at https://github.com/vuejs/core . 
+ at <Button>
+at <PObserver>
+at <AsyncComponentWrapper>
+at <PageBody>
+at <Page>
+at <Anonymous>
+at <KeepAlive>
+at <RouterView>
+at <Layout>
+at <App>
+warnHandler @ uni-h5.es.js:16399
+callWithErrorHandling @ vue.runtime.esm.js:1381
+warn$1 @ vue.runtime.esm.js:1207
+logError @ vue.runtime.esm.js:1438
+handleError @ vue.runtime.esm.js:1430
+callWithErrorHandling @ vue.runtime.esm.js:1383
+flushJobs @ vue.runtime.esm.js:1585
+Promise.then
+queueFlush @ vue.runtime.esm.js:1494
+queueJob @ vue.runtime.esm.js:1488
+（匿名） @ vue.runtime.esm.js:7447
+resetScheduling @ vue.runtime.esm.js:236
+triggerEffects @ vue.runtime.esm.js:280
+triggerRefValue @ vue.runtime.esm.js:1033
+set value @ vue.runtime.esm.js:1078
+updateDebugTopElement @ P_Observer.vue:1430
+openFlowDialog @ P_Observer.vue:1359
+await in openFlowDialog
+onTestButton @ P_Observer.vue:1652
+_createVNode.onClick._cache.<computed>._cache.<computed> @ P_Observer.vue:50
+patchedFn @ vue.runtime.esm.js:10229
+callWithErrorHandling @ vue.runtime.esm.js:1381
+callWithAsyncErrorHandling @ vue.runtime.esm.js:1388
+invoker @ vue.runtime.esm.js:10200
+显示另外 18 个框架
+收起
+P_3.vue:309 [FactStore] Event appended to BE_SAGADAT: reddot-1768985192428
+P_3.vue:309 [Kafka Producer] Publishing FACT event: {header: {…}, payload: {…}}
+P_Observer.vue:553 [Vue warn]: Unhandled error during execution of scheduler flush. This is likely a Vue internals bug. Please open an issue at https://github.com/vuejs/core . 
+ at <Button>
+at <PObserver>
+at <AsyncComponentWrapper>
+at <PageBody>
+at <Page>
+at <Anonymous>
+at <KeepAlive>
+at <RouterView>
+at <Layout>
+at <App>
+warnHandler @ uni-h5.es.js:16399
+callWithErrorHandling @ vue.runtime.esm.js:1381
+warn$1 @ vue.runtime.esm.js:1207
+logError @ vue.runtime.esm.js:1438
+handleError @ vue.runtime.esm.js:1430
+callWithErrorHandling @ vue.runtime.esm.js:1383
+flushJobs @ vue.runtime.esm.js:1585
+Promise.then
+queueFlush @ vue.runtime.esm.js:1494
+queueJob @ vue.runtime.esm.js:1488
+（匿名） @ vue.runtime.esm.js:7447
+resetScheduling @ vue.runtime.esm.js:236
+triggerEffects @ vue.runtime.esm.js:280
+triggerRefValue @ vue.runtime.esm.js:1033
+set value @ vue.runtime.esm.js:1078
+（匿名） @ P_Observer.vue:553
+requestAnimationFrame
+（匿名） @ P_Observer.vue:546
+setTimeout
+handleMessage @ P_Observer.vue:544
+postMessage
+sendConsoleToObserver @ P_3.vue:272
+（匿名） @ P_3.vue:310
+append @ FactStore.ts:52
+wrappedAction @ pinia.mjs?v=2611fbff:1071
+store.<computed> @ pinia.mjs?v=2611fbff:768
+dc_reddot_sync @ RedDotInputDC.ts:76
+testRedDotSync @ P_3.vue:530
+await in testRedDotSync
+handleObserverCmd @ P_3.vue:697
+postMessage
+sendCmd @ P_Observer.vue:583
+onTestButton @ P_Observer.vue:1663
+_createVNode.onClick._cache.<computed>._cache.<computed> @ P_Observer.vue:50
+patchedFn @ vue.runtime.esm.js:10229
+callWithErrorHandling @ vue.runtime.esm.js:1381
+callWithAsyncErrorHandling @ vue.runtime.esm.js:1388
+invoker @ vue.runtime.esm.js:10200
+显示另外 20 个框架
+收起
+P_Observer.vue:1328 [Vue warn]: Unhandled error during execution of scheduler flush. This is likely a Vue internals bug. Please open an issue at https://github.com/vuejs/core . 
+ at <Button>
+at <PObserver>
+at <AsyncComponentWrapper>
+at <PageBody>
+at <Page>
+at <Anonymous>
+at <KeepAlive>
+at <RouterView>
+at <Layout>
+at <App>
+warnHandler @ uni-h5.es.js:16399
+callWithErrorHandling @ vue.runtime.esm.js:1381
+warn$1 @ vue.runtime.esm.js:1207
+logError @ vue.runtime.esm.js:1438
+handleError @ vue.runtime.esm.js:1430
+callWithErrorHandling @ vue.runtime.esm.js:1383
+flushJobs @ vue.runtime.esm.js:1585
+Promise.then
+queueFlush @ vue.runtime.esm.js:1494
+queueJob @ vue.runtime.esm.js:1488
+（匿名） @ vue.runtime.esm.js:7447
+resetScheduling @ vue.runtime.esm.js:236
+triggerEffects @ vue.runtime.esm.js:280
+triggerRefValue @ vue.runtime.esm.js:1033
+set value @ vue.runtime.esm.js:1078
+ensureFlowTabRendered @ P_Observer.vue:1328
+await in ensureFlowTabRendered
+（匿名） @ P_Observer.vue:1449
+await in （匿名）
+callWithErrorHandling @ vue.runtime.esm.js:1381
+callWithAsyncErrorHandling @ vue.runtime.esm.js:1388
+job @ vue.runtime.esm.js:3157
+callWithErrorHandling @ vue.runtime.esm.js:1381
+flushJobs @ vue.runtime.esm.js:1585
+Promise.then
+queueFlush @ vue.runtime.esm.js:1494
+queueJob @ vue.runtime.esm.js:1488
+（匿名） @ vue.runtime.esm.js:7447
+resetScheduling @ vue.runtime.esm.js:236
+triggerEffects @ vue.runtime.esm.js:280
+triggerRefValue @ vue.runtime.esm.js:1033
+set value @ vue.runtime.esm.js:1078
+showDebugOverlay @ P_Observer.vue:1498
+onTestButton @ P_Observer.vue:1651
+_createVNode.onClick._cache.<computed>._cache.<computed> @ P_Observer.vue:50
+patchedFn @ vue.runtime.esm.js:10229
+callWithErrorHandling @ vue.runtime.esm.js:1381
+callWithAsyncErrorHandling @ vue.runtime.esm.js:1388
+invoker @ vue.runtime.esm.js:10200
+显示另外 30 个框架
+收起
+P_Observer.vue:1674 [Vue warn]: Unhandled error during execution of scheduler flush. This is likely a Vue internals bug. Please open an issue at https://github.com/vuejs/core . 
+ at <Button>
+at <PObserver>
+at <AsyncComponentWrapper>
+at <PageBody>
+at <Page>
+at <Anonymous>
+at <KeepAlive>
+at <RouterView>
+at <Layout>
+at <App>
+warnHandler @ uni-h5.es.js:16399
+callWithErrorHandling @ vue.runtime.esm.js:1381
+warn$1 @ vue.runtime.esm.js:1207
+logError @ vue.runtime.esm.js:1438
+handleError @ vue.runtime.esm.js:1430
+callWithErrorHandling @ vue.runtime.esm.js:1383
+flushJobs @ vue.runtime.esm.js:1585
+Promise.then
+queueFlush @ vue.runtime.esm.js:1494
+queueJob @ vue.runtime.esm.js:1488
+（匿名） @ vue.runtime.esm.js:7447
+resetScheduling @ vue.runtime.esm.js:236
+triggerEffects @ vue.runtime.esm.js:280
+triggerRefValue @ vue.runtime.esm.js:1033
+set value @ vue.runtime.esm.js:1078
+prepareFlowHighlight @ P_Observer.vue:1674
+（匿名） @ P_Observer.vue:1460
+await in （匿名）
+callWithErrorHandling @ vue.runtime.esm.js:1381
+callWithAsyncErrorHandling @ vue.runtime.esm.js:1388
+job @ vue.runtime.esm.js:3157
+callWithErrorHandling @ vue.runtime.esm.js:1381
+flushJobs @ vue.runtime.esm.js:1585
+Promise.then
+queueFlush @ vue.runtime.esm.js:1494
+queueJob @ vue.runtime.esm.js:1488
+（匿名） @ vue.runtime.esm.js:7447
+resetScheduling @ vue.runtime.esm.js:236
+triggerEffects @ vue.runtime.esm.js:280
+triggerRefValue @ vue.runtime.esm.js:1033
+set value @ vue.runtime.esm.js:1078
+showDebugOverlay @ P_Observer.vue:1498
+onTestButton @ P_Observer.vue:1651
+_createVNode.onClick._cache.<computed>._cache.<computed> @ P_Observer.vue:50
+patchedFn @ vue.runtime.esm.js:10229
+callWithErrorHandling @ vue.runtime.esm.js:1381
+callWithAsyncErrorHandling @ vue.runtime.esm.js:1388
+invoker @ vue.runtime.esm.js:10200
+显示另外 30 个框架
+收起
+P_Observer.vue:1674 [Vue warn]: Unhandled error during execution of scheduler flush. This is likely a Vue internals bug. Please open an issue at https://github.com/vuejs/core . 
+ at <Button>
+at <PObserver>
+at <AsyncComponentWrapper>
+at <PageBody>
+at <Page>
+at <Anonymous>
+at <KeepAlive>
+at <RouterView>
+at <Layout>
+at <App>
+warnHandler @ uni-h5.es.js:16399
+callWithErrorHandling @ vue.runtime.esm.js:1381
+warn$1 @ vue.runtime.esm.js:1207
+logError @ vue.runtime.esm.js:1438
+handleError @ vue.runtime.esm.js:1430
+callWithErrorHandling @ vue.runtime.esm.js:1383
+flushJobs @ vue.runtime.esm.js:1585
+Promise.then
+queueFlush @ vue.runtime.esm.js:1494
+queueJob @ vue.runtime.esm.js:1488
+（匿名） @ vue.runtime.esm.js:7447
+resetScheduling @ vue.runtime.esm.js:236
+triggerEffects @ vue.runtime.esm.js:280
+triggerRefValue @ vue.runtime.esm.js:1033
+set value @ vue.runtime.esm.js:1078
+prepareFlowHighlight @ P_Observer.vue:1674
+openFlowDialog @ P_Observer.vue:1385
+await in openFlowDialog
+onTestButton @ P_Observer.vue:1652
+_createVNode.onClick._cache.<computed>._cache.<computed> @ P_Observer.vue:50
+patchedFn @ vue.runtime.esm.js:10229
+callWithErrorHandling @ vue.runtime.esm.js:1381
+callWithAsyncErrorHandling @ vue.runtime.esm.js:1388
+invoker @ vue.runtime.esm.js:10200
+显示另外 18 个框架
+收起
+FactStore.ts:52 [FactStore] Event appended to BE_SAGADAT: reddot-1768985192717
+FactStore.ts:73 [Kafka Producer] Publishing FACT event: {header: {…}, payload: {…}}
+11P_Observer.vue:553 [Vue warn]: Unhandled error during execution of scheduler flush. This is likely a Vue internals bug. Please open an issue at https://github.com/vuejs/core . 
+ at <Button>
+at <PObserver>
+at <AsyncComponentWrapper>
+at <PageBody>
+at <Page>
+at <Anonymous>
+at <KeepAlive>
+at <RouterView>
+at <Layout>
+at <App>
+warnHandler @ uni-h5.es.js:16399
+callWithErrorHandling @ vue.runtime.esm.js:1381
+warn$1 @ vue.runtime.esm.js:1207
+logError @ vue.runtime.esm.js:1438
+handleError @ vue.runtime.esm.js:1430
+callWithErrorHandling @ vue.runtime.esm.js:1383
+flushJobs @ vue.runtime.esm.js:1585
+Promise.then
+queueFlush @ vue.runtime.esm.js:1494
+queueJob @ vue.runtime.esm.js:1488
+（匿名） @ vue.runtime.esm.js:7447
+resetScheduling @ vue.runtime.esm.js:236
+triggerEffects @ vue.runtime.esm.js:280
+triggerRefValue @ vue.runtime.esm.js:1033
+set value @ vue.runtime.esm.js:1078
+（匿名） @ P_Observer.vue:553
+requestAnimationFrame
+（匿名） @ P_Observer.vue:546
+setTimeout
+handleMessage @ P_Observer.vue:544
+postMessage
+report @ TelemetryReporter.ts:185
+dc_reddot_sync @ RedDotInputDC.ts:94
+syncRedDotOnce @ S_99_7.ts:83
+wrappedAction @ pinia.mjs?v=2611fbff:1071
+store.<computed> @ pinia.mjs?v=2611fbff:768
+（匿名） @ S_99_7.ts:71
+loop @ scheduler.ts:43
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+显示另外 16 个框架
+收起
+:5173/#/U1_pages/P_Observer:1 Unchecked runtime.lastError: can not use with devtools
+P_Observer.vue:553 [Vue warn]: Unhandled error during execution of scheduler flush. This is likely a Vue internals bug. Please open an issue at https://github.com/vuejs/core . 
+ at <Button>
+at <PObserver>
+at <AsyncComponentWrapper>
+at <PageBody>
+at <Page>
+at <Anonymous>
+at <KeepAlive>
+at <RouterView>
+at <Layout>
+at <App>
+warnHandler @ uni-h5.es.js:16399
+callWithErrorHandling @ vue.runtime.esm.js:1381
+warn$1 @ vue.runtime.esm.js:1207
+logError @ vue.runtime.esm.js:1438
+handleError @ vue.runtime.esm.js:1430
+callWithErrorHandling @ vue.runtime.esm.js:1383
+flushJobs @ vue.runtime.esm.js:1585
+Promise.then
+queueFlush @ vue.runtime.esm.js:1494
+queueJob @ vue.runtime.esm.js:1488
+（匿名） @ vue.runtime.esm.js:7447
+resetScheduling @ vue.runtime.esm.js:236
+triggerEffects @ vue.runtime.esm.js:280
+triggerRefValue @ vue.runtime.esm.js:1033
+set value @ vue.runtime.esm.js:1078
+（匿名） @ P_Observer.vue:553
+requestAnimationFrame
+（匿名） @ P_Observer.vue:546
+setTimeout
+handleMessage @ P_Observer.vue:544
+postMessage
+report @ TelemetryReporter.ts:185
+dc_reddot_sync @ RedDotInputDC.ts:94
+syncRedDotOnce @ S_99_7.ts:83
+wrappedAction @ pinia.mjs?v=2611fbff:1071
+store.<computed> @ pinia.mjs?v=2611fbff:768
+（匿名） @ S_99_7.ts:71
+loop @ scheduler.ts:43
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+requestAnimationFrame
+loop @ scheduler.ts:31
+显示另外 16 个框架
+收起

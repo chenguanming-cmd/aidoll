@@ -1,0 +1,13 @@
+// This file is for interfacing with the U10_service layer.
+
+// According to the YAML, this component is associated with the 'AvatarService'.
+
+export const componentService = 'AvatarService';
+
+
+
+export const P_12_C_5_U10_service = {
+
+  componentService,
+
+};

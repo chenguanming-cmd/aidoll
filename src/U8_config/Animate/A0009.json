@@ -1,0 +1,15 @@
+{
+  "animationId": "A0009",
+  "animationName": "闪烁特效",
+  "description": "忽明忽暗的变化50%到80%透明度切换",
+  "keyframes": [
+    { "opacity": 0.5 },
+    { "opacity": 0.8 },
+    { "opacity": 0.5 }
+  ],
+  "options": {
+    "duration": 1000,
+    "easing": "ease-in-out",
+    "iterations": "infinite"
+  }
+}

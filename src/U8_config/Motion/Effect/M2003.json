@@ -1,0 +1,24 @@
+{
+  "id": "M2003",
+  "name": "float",
+  "keyframes": {
+    "0%": {
+      "transform": "translateX(-50%) translateY(-50%)"
+    },
+    "20%": {
+      "transform": "translateX(-52%) translateY(-53%)"
+    },
+    "40%": {
+      "transform": "translateX(-43%) translateY(-45%)"
+    },
+    "60%": {
+      "transform": "translateX(-50%) translateY(-55%)"
+    },
+    "80%": {
+      "transform": "translateX(-55%) translateY(-50%)"
+    },
+    "100%": {
+      "transform": "translateX(-50%) translateY(-50%)"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+<template>  <div :style="dynamicStyle"></div></template><script lang="ts" setup>import { IProps } from './P_16_C_3_inside_Obj';import { useComponentStyles } from './P_16_C_3_inside_UI';const props = defineProps<IProps>();const { dynamicStyle } = useComponentStyles(props);</script>
